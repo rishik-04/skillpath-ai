@@ -1,0 +1,199 @@
+[
+  {
+    "title": "Data Analyst",
+    "category": "Data",
+    "description": "Transforms raw organizational datasets into actionable business insights through SQL querying, statistical exploration, Excel modeling, and interactive dashboards.",
+    "education_req": "Bachelor's degree in CS, Statistics, Mathematics, Economics, or related quantitative field (or equivalent project portfolio).",
+    "experience_level": "Entry-level to Mid-level (0–3 years)",
+    "alternative_roles": ["BI Analyst", "Business Analyst", "Data Scientist"],
+    "skills": [
+      {"skill_name": "SQL", "required_level": 80, "importance": 1.0, "is_required": true},
+      {"skill_name": "Excel", "required_level": 75, "importance": 0.9, "is_required": true},
+      {"skill_name": "Statistics", "required_level": 70, "importance": 0.85, "is_required": true},
+      {"skill_name": "Power BI", "required_level": 70, "importance": 0.85, "is_required": true},
+      {"skill_name": "Data Cleaning & EDA", "required_level": 75, "importance": 0.85, "is_required": true},
+      {"skill_name": "Python", "required_level": 65, "importance": 0.75, "is_required": false},
+      {"skill_name": "Pandas & NumPy", "required_level": 65, "importance": 0.7, "is_required": false},
+      {"skill_name": "Data Visualization", "required_level": 70, "importance": 0.7, "is_required": false},
+      {"skill_name": "Tableau", "required_level": 60, "importance": 0.55, "is_required": false},
+      {"skill_name": "Business Communication", "required_level": 70, "importance": 0.65, "is_required": false}
+    ]
+  },
+  {
+    "title": "Data Scientist",
+    "category": "Data",
+    "description": "Designs predictive models, statistical experiments, and end-to-end ML pipelines to solve complex business forecasting, classification, and personalization problems.",
+    "education_req": "Bachelor's or Master's in Data Science, Computer Science, Statistics, or STEM with strong mathematical foundations.",
+    "experience_level": "Entry-level to Mid-level (0–4 years)",
+    "alternative_roles": ["ML Engineer", "Data Analyst", "AI Engineer"],
+    "skills": [
+      {"skill_name": "Python", "required_level": 80, "importance": 1.0, "is_required": true},
+      {"skill_name": "Statistics", "required_level": 80, "importance": 0.95, "is_required": true},
+      {"skill_name": "Machine Learning", "required_level": 85, "importance": 1.0, "is_required": true},
+      {"skill_name": "SQL", "required_level": 75, "importance": 0.85, "is_required": true},
+      {"skill_name": "Pandas & NumPy", "required_level": 80, "importance": 0.85, "is_required": true},
+      {"skill_name": "Feature Engineering", "required_level": 75, "importance": 0.8, "is_required": true},
+      {"skill_name": "Model Evaluation", "required_level": 80, "importance": 0.85, "is_required": true},
+      {"skill_name": "Data Visualization", "required_level": 70, "importance": 0.65, "is_required": false},
+      {"skill_name": "Deep Learning", "required_level": 60, "importance": 0.6, "is_required": false},
+      {"skill_name": "A/B Testing", "required_level": 65, "importance": 0.6, "is_required": false}
+    ]
+  },
+  {
+    "title": "Data Engineer",
+    "category": "Data",
+    "description": "Architects reliable, scalable ETL/ELT pipelines, distributed data processing workflows, and cloud data warehouses powering analytics and ML systems.",
+    "education_req": "Bachelor's in Computer Science, Information Technology, or Engineering.",
+    "experience_level": "Entry-level to Mid-level (1–4 years)",
+    "alternative_roles": ["Cloud Engineer", "Python Developer", "Data Analyst"],
+    "skills": [
+      {"skill_name": "SQL", "required_level": 85, "importance": 1.0, "is_required": true},
+      {"skill_name": "Python", "required_level": 80, "importance": 0.95, "is_required": true},
+      {"skill_name": "ETL & Data Pipelines", "required_level": 80, "importance": 0.95, "is_required": true},
+      {"skill_name": "Data Modeling", "required_level": 75, "importance": 0.85, "is_required": true},
+      {"skill_name": "Apache Spark", "required_level": 75, "importance": 0.85, "is_required": true},
+      {"skill_name": "Data Warehousing", "required_level": 75, "importance": 0.8, "is_required": true},
+      {"skill_name": "AWS / Cloud Platforms", "required_level": 70, "importance": 0.75, "is_required": false},
+      {"skill_name": "Docker", "required_level": 65, "importance": 0.6, "is_required": false},
+      {"skill_name": "Apache Kafka", "required_level": 60, "importance": 0.55, "is_required": false},
+      {"skill_name": "Git", "required_level": 70, "importance": 0.6, "is_required": false}
+    ]
+  },
+  {
+    "title": "ML Engineer",
+    "category": "AI/ML",
+    "description": "Bridges machine learning research and production software engineering by building, optimizing, containerizing, and serving scalable ML models via APIs.",
+    "education_req": "Bachelor's or Master's in Computer Science, AI, or Software Engineering with strong coding & ML deployment experience.",
+    "experience_level": "Entry-level to Mid-level (1–4 years)",
+    "alternative_roles": ["AI Engineer", "Data Scientist", "Python Developer"],
+    "skills": [
+      {"skill_name": "Python", "required_level": 85, "importance": 1.0, "is_required": true},
+      {"skill_name": "Machine Learning", "required_level": 85, "importance": 1.0, "is_required": true},
+      {"skill_name": "Model Evaluation", "required_level": 80, "importance": 0.9, "is_required": true},
+      {"skill_name": "REST APIs", "required_level": 75, "importance": 0.85, "is_required": true},
+      {"skill_name": "Docker", "required_level": 75, "importance": 0.8, "is_required": true},
+      {"skill_name": "MLOps & Model Deployment", "required_level": 75, "importance": 0.85, "is_required": true},
+      {"skill_name": "Deep Learning", "required_level": 70, "importance": 0.75, "is_required": false},
+      {"skill_name": "Git", "required_level": 75, "importance": 0.7, "is_required": false},
+      {"skill_name": "Data Structures & Algorithms", "required_level": 70, "importance": 0.7, "is_required": false},
+      {"skill_name": "AWS / Cloud Platforms", "required_level": 65, "importance": 0.65, "is_required": false}
+    ]
+  },
+  {
+    "title": "AI Engineer",
+    "category": "AI/ML",
+    "description": "Builds intelligent applications powered by deep learning, NLP, and Large Language Models (RAG, fine-tuning, evaluation, and production AI services).",
+    "education_req": "Bachelor's or Master's in CS, AI, Data Science, or strong portfolio in NLP/LLM applications.",
+    "experience_level": "Entry-level to Mid-level (0–3 years)",
+    "alternative_roles": ["ML Engineer", "Data Scientist", "Python Developer"],
+    "skills": [
+      {"skill_name": "Python", "required_level": 85, "importance": 1.0, "is_required": true},
+      {"skill_name": "Deep Learning", "required_level": 80, "importance": 0.95, "is_required": true},
+      {"skill_name": "NLP", "required_level": 80, "importance": 0.95, "is_required": true},
+      {"skill_name": "LLMs & Prompt Engineering", "required_level": 80, "importance": 0.95, "is_required": true},
+      {"skill_name": "Machine Learning", "required_level": 75, "importance": 0.85, "is_required": true},
+      {"skill_name": "REST APIs", "required_level": 75, "importance": 0.8, "is_required": true},
+      {"skill_name": "Docker", "required_level": 65, "importance": 0.65, "is_required": false},
+      {"skill_name": "Git", "required_level": 70, "importance": 0.65, "is_required": false},
+      {"skill_name": "MLOps & Model Deployment", "required_level": 65, "importance": 0.6, "is_required": false},
+      {"skill_name": "Computer Vision", "required_level": 55, "importance": 0.45, "is_required": false}
+    ]
+  },
+  {
+    "title": "Business Analyst",
+    "category": "Business",
+    "description": "Acts as the bridge between business stakeholders and technical teams—defining requirements, KPIs, process improvements, and SQL/Excel-backed insights.",
+    "education_req": "Bachelor's in Business, Engineering, Economics, or MBA with analytical skills.",
+    "experience_level": "Entry-level to Mid-level (0–3 years)",
+    "alternative_roles": ["BI Analyst", "Data Analyst"],
+    "skills": [
+      {"skill_name": "SQL", "required_level": 75, "importance": 0.9, "is_required": true},
+      {"skill_name": "Excel", "required_level": 80, "importance": 0.95, "is_required": true},
+      {"skill_name": "Business Communication", "required_level": 85, "importance": 0.95, "is_required": true},
+      {"skill_name": "Requirements Analysis", "required_level": 80, "importance": 0.95, "is_required": true},
+      {"skill_name": "KPI & Dashboard Design", "required_level": 75, "importance": 0.85, "is_required": true},
+      {"skill_name": "Power BI", "required_level": 70, "importance": 0.75, "is_required": false},
+      {"skill_name": "Statistics", "required_level": 60, "importance": 0.6, "is_required": false},
+      {"skill_name": "Tableau", "required_level": 60, "importance": 0.55, "is_required": false},
+      {"skill_name": "A/B Testing", "required_level": 55, "importance": 0.5, "is_required": false}
+    ]
+  },
+  {
+    "title": "BI Analyst",
+    "category": "Business",
+    "description": "Specializes in enterprise reporting, dimensional data modeling, DAX/Tableau calculations, and executive KPI dashboards that drive daily business decisions.",
+    "education_req": "Bachelor's in Analytics, Computer Science, Business, or related discipline.",
+    "experience_level": "Entry-level to Mid-level (0–3 years)",
+    "alternative_roles": ["Data Analyst", "Business Analyst", "Data Engineer"],
+    "skills": [
+      {"skill_name": "SQL", "required_level": 80, "importance": 1.0, "is_required": true},
+      {"skill_name": "Power BI", "required_level": 85, "importance": 0.95, "is_required": true},
+      {"skill_name": "KPI & Dashboard Design", "required_level": 80, "importance": 0.9, "is_required": true},
+      {"skill_name": "Data Modeling", "required_level": 75, "importance": 0.85, "is_required": true},
+      {"skill_name": "Excel", "required_level": 75, "importance": 0.8, "is_required": true},
+      {"skill_name": "Tableau", "required_level": 70, "importance": 0.75, "is_required": false},
+      {"skill_name": "Data Warehousing", "required_level": 65, "importance": 0.65, "is_required": false},
+      {"skill_name": "Business Communication", "required_level": 70, "importance": 0.7, "is_required": false},
+      {"skill_name": "ETL & Data Pipelines", "required_level": 60, "importance": 0.55, "is_required": false}
+    ]
+  },
+  {
+    "title": "Python Developer",
+    "category": "Development",
+    "description": "Builds robust backend applications, RESTful services, automation scripts, and database-driven platforms using modern Python frameworks and testing practices.",
+    "education_req": "Bachelor's in Computer Science, IT, or strong software development portfolio.",
+    "experience_level": "Entry-level to Mid-level (0–3 years)",
+    "alternative_roles": ["Data Engineer", "ML Engineer", "Java Developer"],
+    "skills": [
+      {"skill_name": "Python", "required_level": 85, "importance": 1.0, "is_required": true},
+      {"skill_name": "OOP", "required_level": 80, "importance": 0.9, "is_required": true},
+      {"skill_name": "Data Structures & Algorithms", "required_level": 75, "importance": 0.85, "is_required": true},
+      {"skill_name": "REST APIs", "required_level": 80, "importance": 0.9, "is_required": true},
+      {"skill_name": "FastAPI / Django", "required_level": 75, "importance": 0.85, "is_required": true},
+      {"skill_name": "SQL", "required_level": 70, "importance": 0.8, "is_required": true},
+      {"skill_name": "Git", "required_level": 75, "importance": 0.8, "is_required": true},
+      {"skill_name": "Unit Testing", "required_level": 70, "importance": 0.7, "is_required": false},
+      {"skill_name": "Docker", "required_level": 65, "importance": 0.6, "is_required": false},
+      {"skill_name": "Linux", "required_level": 60, "importance": 0.55, "is_required": false}
+    ]
+  },
+  {
+    "title": "Java Developer",
+    "category": "Development",
+    "description": "Develops enterprise-grade backend microservices, APIs, and distributed applications with Java, Spring Boot, relational databases, and automated testing.",
+    "education_req": "Bachelor's in Computer Science, Engineering, or MCA/B.Tech.",
+    "experience_level": "Entry-level to Mid-level (0–3 years)",
+    "alternative_roles": ["Python Developer", "Cloud Engineer"],
+    "skills": [
+      {"skill_name": "Java", "required_level": 85, "importance": 1.0, "is_required": true},
+      {"skill_name": "OOP", "required_level": 85, "importance": 0.95, "is_required": true},
+      {"skill_name": "Spring Boot", "required_level": 80, "importance": 0.9, "is_required": true},
+      {"skill_name": "Data Structures & Algorithms", "required_level": 80, "importance": 0.9, "is_required": true},
+      {"skill_name": "SQL", "required_level": 75, "importance": 0.8, "is_required": true},
+      {"skill_name": "REST APIs", "required_level": 75, "importance": 0.85, "is_required": true},
+      {"skill_name": "Git", "required_level": 75, "importance": 0.75, "is_required": true},
+      {"skill_name": "Unit Testing", "required_level": 70, "importance": 0.7, "is_required": false},
+      {"skill_name": "System Design", "required_level": 65, "importance": 0.65, "is_required": false},
+      {"skill_name": "Docker", "required_level": 60, "importance": 0.55, "is_required": false}
+    ]
+  },
+  {
+    "title": "Cloud Engineer",
+    "category": "Cloud",
+    "description": "Designs, automates, secures, and operates resilient cloud infrastructure using AWS/GCP/Azure, containers, Terraform IaC, and CI/CD pipelines.",
+    "education_req": "Bachelor's in Computer Science, IT, or Cloud/DevOps certifications with hands-on labs.",
+    "experience_level": "Entry-level to Mid-level (0–3 years)",
+    "alternative_roles": ["Data Engineer", "ML Engineer", "Python Developer"],
+    "skills": [
+      {"skill_name": "AWS / Cloud Platforms", "required_level": 85, "importance": 1.0, "is_required": true},
+      {"skill_name": "Linux", "required_level": 80, "importance": 0.9, "is_required": true},
+      {"skill_name": "Docker", "required_level": 80, "importance": 0.9, "is_required": true},
+      {"skill_name": "Networking & Security", "required_level": 75, "importance": 0.85, "is_required": true},
+      {"skill_name": "CI/CD", "required_level": 75, "importance": 0.85, "is_required": true},
+      {"skill_name": "Terraform & IaC", "required_level": 75, "importance": 0.85, "is_required": true},
+      {"skill_name": "Kubernetes", "required_level": 70, "importance": 0.75, "is_required": false},
+      {"skill_name": "Python", "required_level": 65, "importance": 0.65, "is_required": false},
+      {"skill_name": "Git", "required_level": 75, "importance": 0.7, "is_required": false}
+    ]
+  }
+]

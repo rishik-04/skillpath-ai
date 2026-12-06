@@ -1,0 +1,111 @@
+[
+  {
+    "profile_id": "EVAL-01",
+    "description": "Strong SQL, Excel, Power BI, Statistics, EDA; beginner Python",
+    "skills": {
+      "SQL": {"score": 82, "verified": true},
+      "Excel": {"score": 80, "verified": true},
+      "Power BI": {"score": 76, "verified": true},
+      "Statistics": {"score": 72, "verified": true},
+      "Data Cleaning & EDA": {"score": 75, "verified": true},
+      "Python": {"score": 30, "verified": true}
+    },
+    "relevant_jobs": ["Data Analyst", "BI Analyst", "Business Analyst"]
+  },
+  {
+    "profile_id": "EVAL-02",
+    "description": "Strong Python, Statistics, Machine Learning, Pandas, Model Evaluation, SQL",
+    "skills": {
+      "Python": {"score": 85, "verified": true},
+      "Statistics": {"score": 80, "verified": true},
+      "Machine Learning": {"score": 82, "verified": true},
+      "Pandas & NumPy": {"score": 84, "verified": true},
+      "Model Evaluation": {"score": 78, "verified": true},
+      "Feature Engineering": {"score": 74, "verified": true},
+      "SQL": {"score": 76, "verified": true}
+    },
+    "relevant_jobs": ["Data Scientist", "ML Engineer", "Data Analyst"]
+  },
+  {
+    "profile_id": "EVAL-03",
+    "description": "Python, ML, REST APIs, Docker, MLOps, Deep Learning",
+    "skills": {
+      "Python": {"score": 86, "verified": true},
+      "Machine Learning": {"score": 82, "verified": true},
+      "Model Evaluation": {"score": 78, "verified": true},
+      "REST APIs": {"score": 80, "verified": true},
+      "Docker": {"score": 76, "verified": true},
+      "MLOps & Model Deployment": {"score": 75, "verified": true},
+      "Deep Learning": {"score": 72, "verified": true},
+      "Git": {"score": 78, "verified": true}
+    },
+    "relevant_jobs": ["ML Engineer", "AI Engineer", "Python Developer"]
+  },
+  {
+    "profile_id": "EVAL-04",
+    "description": "Python, Deep Learning, NLP, LLMs & Prompt Engineering, REST APIs",
+    "skills": {
+      "Python": {"score": 84, "verified": true},
+      "Deep Learning": {"score": 80, "verified": true},
+      "NLP": {"score": 82, "verified": true},
+      "LLMs & Prompt Engineering": {"score": 85, "verified": true},
+      "Machine Learning": {"score": 76, "verified": true},
+      "REST APIs": {"score": 78, "verified": true}
+    },
+    "relevant_jobs": ["AI Engineer", "ML Engineer", "Data Scientist"]
+  },
+  {
+    "profile_id": "EVAL-05",
+    "description": "SQL, Python, ETL, Data Modeling, Apache Spark, Data Warehousing",
+    "skills": {
+      "SQL": {"score": 88, "verified": true},
+      "Python": {"score": 80, "verified": true},
+      "ETL & Data Pipelines": {"score": 82, "verified": true},
+      "Data Modeling": {"score": 78, "verified": true},
+      "Apache Spark": {"score": 76, "verified": true},
+      "Data Warehousing": {"score": 76, "verified": true}
+    },
+    "relevant_jobs": ["Data Engineer", "BI Analyst", "Data Analyst"]
+  },
+  {
+    "profile_id": "EVAL-06",
+    "description": "SQL, Excel, Business Communication, Requirements Analysis, KPI Design",
+    "skills": {
+      "SQL": {"score": 76, "verified": true},
+      "Excel": {"score": 84, "verified": true},
+      "Business Communication": {"score": 86, "verified": true},
+      "Requirements Analysis": {"score": 82, "verified": true},
+      "KPI & Dashboard Design": {"score": 78, "verified": true},
+      "Power BI": {"score": 68, "verified": true}
+    },
+    "relevant_jobs": ["Business Analyst", "BI Analyst", "Data Analyst"]
+  },
+  {
+    "profile_id": "EVAL-07",
+    "description": "Java, OOP, Spring Boot, DSA, SQL, REST APIs, Git",
+    "skills": {
+      "Java": {"score": 86, "verified": true},
+      "OOP": {"score": 84, "verified": true},
+      "Spring Boot": {"score": 82, "verified": true},
+      "Data Structures & Algorithms": {"score": 80, "verified": true},
+      "SQL": {"score": 76, "verified": true},
+      "REST APIs": {"score": 78, "verified": true},
+      "Git": {"score": 78, "verified": true}
+    },
+    "relevant_jobs": ["Java Developer", "Python Developer"]
+  },
+  {
+    "profile_id": "EVAL-08",
+    "description": "AWS, Linux, Docker, Networking & Security, CI/CD, Terraform",
+    "skills": {
+      "AWS / Cloud Platforms": {"score": 86, "verified": true},
+      "Linux": {"score": 82, "verified": true},
+      "Docker": {"score": 82, "verified": true},
+      "Networking & Security": {"score": 76, "verified": true},
+      "CI/CD": {"score": 78, "verified": true},
+      "Terraform & IaC": {"score": 76, "verified": true},
+      "Kubernetes": {"score": 70, "verified": true}
+    },
+    "relevant_jobs": ["Cloud Engineer", "Data Engineer"]
+  }
+]

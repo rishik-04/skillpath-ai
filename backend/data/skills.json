@@ -1,0 +1,272 @@
+[
+  {
+    "skill_name": "Python",
+    "category": "Programming",
+    "aliases": ["python3", "py", "python programming"],
+    "prerequisites": []
+  },
+  {
+    "skill_name": "Java",
+    "category": "Programming",
+    "aliases": ["java se", "core java", "java 17", "java 11"],
+    "prerequisites": []
+  },
+  {
+    "skill_name": "SQL",
+    "category": "Data & Databases",
+    "aliases": ["postgresql", "mysql", "t-sql", "pl/sql", "structured query language", "sql queries"],
+    "prerequisites": []
+  },
+  {
+    "skill_name": "Git",
+    "category": "Software Engineering",
+    "aliases": ["git/github", "github", "gitlab", "version control"],
+    "prerequisites": []
+  },
+  {
+    "skill_name": "Linux",
+    "category": "Software Engineering",
+    "aliases": ["bash", "shell scripting", "unix", "linux cli"],
+    "prerequisites": []
+  },
+  {
+    "skill_name": "Data Structures & Algorithms",
+    "category": "Programming",
+    "aliases": ["dsa", "algorithms", "data structures", "problem solving"],
+    "prerequisites": ["Python"]
+  },
+  {
+    "skill_name": "OOP",
+    "category": "Programming",
+    "aliases": ["object oriented programming", "object-oriented design", "oop concepts"],
+    "prerequisites": []
+  },
+  {
+    "skill_name": "Excel",
+    "category": "BI & Analytics",
+    "aliases": ["microsoft excel", "ms excel", "spreadsheets", "vlookup", "pivot tables"],
+    "prerequisites": []
+  },
+  {
+    "skill_name": "Statistics",
+    "category": "Statistics & Math",
+    "aliases": ["probability", "statistical analysis", "hypothesis testing", "descriptive statistics", "inferential statistics"],
+    "prerequisites": []
+  },
+  {
+    "skill_name": "Linear Algebra & Calculus",
+    "category": "Statistics & Math",
+    "aliases": ["linear algebra", "calculus", "mathematics", "matrix algebra"],
+    "prerequisites": []
+  },
+  {
+    "skill_name": "Data Visualization",
+    "category": "BI & Analytics",
+    "aliases": ["matplotlib", "seaborn", "plotly", "data storytelling", "charting"],
+    "prerequisites": ["Python"]
+  },
+  {
+    "skill_name": "Power BI",
+    "category": "BI & Analytics",
+    "aliases": ["powerbi", "dax", "power query"],
+    "prerequisites": ["SQL", "Excel"]
+  },
+  {
+    "skill_name": "Tableau",
+    "category": "BI & Analytics",
+    "aliases": ["tableau desktop", "tableau server"],
+    "prerequisites": ["SQL"]
+  },
+  {
+    "skill_name": "Pandas & NumPy",
+    "category": "Data & Databases",
+    "aliases": ["data manipulation", "data wrangling"],
+    "prerequisites": ["Python"]
+  },
+  {
+    "skill_name": "NumPy",
+    "category": "Data & Databases",
+    "aliases": ["numpy", "numerical python", "ndarray"],
+    "prerequisites": ["Python"]
+  },
+  {
+    "skill_name": "Pandas",
+    "category": "Data & Databases",
+    "aliases": ["pandas", "dataframe", "dataframes"],
+    "prerequisites": ["Python", "NumPy"]
+  },
+  {
+    "skill_name": "Data Cleaning & EDA",
+    "category": "Data & Databases",
+    "aliases": ["exploratory data analysis", "eda", "data cleaning", "data preprocessing"],
+    "prerequisites": ["Pandas & NumPy", "Statistics"]
+  },
+  {
+    "skill_name": "Data Modeling",
+    "category": "Data & Databases",
+    "aliases": ["dimensional modeling", "star schema", "er modeling", "database design"],
+    "prerequisites": ["SQL"]
+  },
+  {
+    "skill_name": "Machine Learning",
+    "category": "Machine Learning & AI",
+    "aliases": ["ml", "scikit-learn", "sklearn", "supervised learning", "unsupervised learning"],
+    "prerequisites": ["Python", "Statistics", "Pandas & NumPy"]
+  },
+  {
+    "skill_name": "Feature Engineering",
+    "category": "Machine Learning & AI",
+    "aliases": ["feature selection", "encoding", "feature extraction"],
+    "prerequisites": ["Machine Learning", "Data Cleaning & EDA"]
+  },
+  {
+    "skill_name": "Model Evaluation",
+    "category": "Machine Learning & AI",
+    "aliases": ["cross-validation", "roc auc", "hyperparameter tuning", "model validation"],
+    "prerequisites": ["Machine Learning", "Statistics"]
+  },
+  {
+    "skill_name": "Deep Learning",
+    "category": "Machine Learning & AI",
+    "aliases": ["dl", "neural networks", "pytorch", "tensorflow", "keras", "cnn", "rnn"],
+    "prerequisites": ["Machine Learning", "Linear Algebra & Calculus"]
+  },
+  {
+    "skill_name": "NLP",
+    "category": "Machine Learning & AI",
+    "aliases": ["natural language processing", "spacy", "text mining", "transformers", "hugging face"],
+    "prerequisites": ["Python", "Machine Learning"]
+  },
+  {
+    "skill_name": "LLMs & Prompt Engineering",
+    "category": "Machine Learning & AI",
+    "aliases": ["large language models", "llms", "rag", "retrieval augmented generation", "generative ai", "langchain"],
+    "prerequisites": ["NLP", "Deep Learning"]
+  },
+  {
+    "skill_name": "Computer Vision",
+    "category": "Machine Learning & AI",
+    "aliases": ["cv", "opencv", "image classification", "object detection"],
+    "prerequisites": ["Deep Learning"]
+  },
+  {
+    "skill_name": "MLOps & Model Deployment",
+    "category": "Machine Learning & AI",
+    "aliases": ["mlops", "model deployment", "mlflow", "model serving"],
+    "prerequisites": ["Machine Learning", "REST APIs", "Docker"]
+  },
+  {
+    "skill_name": "ETL & Data Pipelines",
+    "category": "Big Data & ETL",
+    "aliases": ["etl", "elt", "data pipelines", "airflow", "apache airflow"],
+    "prerequisites": ["SQL", "Python"]
+  },
+  {
+    "skill_name": "Apache Spark",
+    "category": "Big Data & ETL",
+    "aliases": ["spark", "pyspark", "distributed computing", "big data"],
+    "prerequisites": ["Python", "SQL", "ETL & Data Pipelines"]
+  },
+  {
+    "skill_name": "Data Warehousing",
+    "category": "Big Data & ETL",
+    "aliases": ["snowflake", "bigquery", "redshift", "data warehouse"],
+    "prerequisites": ["SQL", "Data Modeling"]
+  },
+  {
+    "skill_name": "Apache Kafka",
+    "category": "Big Data & ETL",
+    "aliases": ["kafka", "streaming", "event streaming"],
+    "prerequisites": ["ETL & Data Pipelines"]
+  },
+  {
+    "skill_name": "REST APIs",
+    "category": "Software Engineering",
+    "aliases": ["restful apis", "api development", "fastapi", "flask", "django rest"],
+    "prerequisites": ["Python"]
+  },
+  {
+    "skill_name": "FastAPI / Django",
+    "category": "Software Engineering",
+    "aliases": ["fastapi", "django", "flask", "python backend"],
+    "prerequisites": ["Python", "REST APIs"]
+  },
+  {
+    "skill_name": "Spring Boot",
+    "category": "Software Engineering",
+    "aliases": ["spring", "spring framework", "spring mvc", "java backend"],
+    "prerequisites": ["Java", "OOP"]
+  },
+  {
+    "skill_name": "Unit Testing",
+    "category": "Software Engineering",
+    "aliases": ["pytest", "junit", "testing", "tdd", "automated testing"],
+    "prerequisites": ["Git"]
+  },
+  {
+    "skill_name": "System Design",
+    "category": "Software Engineering",
+    "aliases": ["software architecture", "microservices", "scalability"],
+    "prerequisites": ["REST APIs", "Data Modeling"]
+  },
+  {
+    "skill_name": "Docker",
+    "category": "Cloud & DevOps",
+    "aliases": ["containers", "containerization", "dockerfile"],
+    "prerequisites": ["Linux"]
+  },
+  {
+    "skill_name": "Kubernetes",
+    "category": "Cloud & DevOps",
+    "aliases": ["k8s", "container orchestration"],
+    "prerequisites": ["Docker"]
+  },
+  {
+    "skill_name": "AWS / Cloud Platforms",
+    "category": "Cloud & DevOps",
+    "aliases": ["aws", "azure", "gcp", "cloud computing", "amazon web services"],
+    "prerequisites": ["Linux"]
+  },
+  {
+    "skill_name": "Terraform & IaC",
+    "category": "Cloud & DevOps",
+    "aliases": ["terraform", "infrastructure as code", "iac", "cloudformation"],
+    "prerequisites": ["AWS / Cloud Platforms"]
+  },
+  {
+    "skill_name": "CI/CD",
+    "category": "Cloud & DevOps",
+    "aliases": ["github actions", "jenkins", "continuous integration", "continuous deployment"],
+    "prerequisites": ["Git", "Docker"]
+  },
+  {
+    "skill_name": "Networking & Security",
+    "category": "Cloud & DevOps",
+    "aliases": ["cloud security", "iam", "vpc", "tcp/ip", "dns"],
+    "prerequisites": ["Linux"]
+  },
+  {
+    "skill_name": "A/B Testing",
+    "category": "BI & Analytics",
+    "aliases": ["experimentation", "split testing", "conversion optimization"],
+    "prerequisites": ["Statistics"]
+  },
+  {
+    "skill_name": "Business Communication",
+    "category": "Business & Product",
+    "aliases": ["stakeholder management", "requirements gathering", "presentation skills", "communication"],
+    "prerequisites": []
+  },
+  {
+    "skill_name": "Requirements Analysis",
+    "category": "Business & Product",
+    "aliases": ["brd", "user stories", "business requirements", "process modeling"],
+    "prerequisites": ["Business Communication"]
+  },
+  {
+    "skill_name": "KPI & Dashboard Design",
+    "category": "BI & Analytics",
+    "aliases": ["kpi reporting", "metrics design", "executive dashboards"],
+    "prerequisites": ["SQL", "Excel"]
+  }
+]

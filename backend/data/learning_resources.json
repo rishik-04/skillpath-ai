@@ -1,0 +1,300 @@
+[
+  {
+    "skill_name": "Python",
+    "milestone_project": "Build a CLI expense analyzer and data parser that reads CSV files, validates inputs, and generates summary reports using OOP and modular functions.",
+    "resources": [
+      {"title": "Official Python Tutorial", "provider": "Python.org", "resource_type": "Documentation", "difficulty": "Beginner", "url": "https://docs.python.org/3/tutorial/", "estimated_hours": 10},
+      {"title": "Kaggle Learn: Python", "provider": "Kaggle", "resource_type": "Interactive Course", "difficulty": "Beginner", "url": "https://www.kaggle.com/learn/python", "estimated_hours": 5},
+      {"title": "Real Python: OOP in Python 3", "provider": "Real Python", "resource_type": "Guide", "difficulty": "Intermediate", "url": "https://realpython.com/python3-object-oriented-programming/", "estimated_hours": 4}
+    ]
+  },
+  {
+    "skill_name": "SQL",
+    "milestone_project": "Design an e-commerce relational schema in PostgreSQL and write 15 analytical queries using JOINs, CTEs, and window functions (RANK, LAG, running totals).",
+    "resources": [
+      {"title": "PostgreSQL Tutorial", "provider": "PostgreSQL", "resource_type": "Documentation", "difficulty": "Beginner", "url": "https://www.postgresql.org/docs/current/tutorial.html", "estimated_hours": 8},
+      {"title": "SQLBolt Interactive Lessons", "provider": "SQLBolt", "resource_type": "Interactive Practice", "difficulty": "Beginner", "url": "https://sqlbolt.com/", "estimated_hours": 6},
+      {"title": "Kaggle Learn: Intro & Advanced SQL", "provider": "Kaggle", "resource_type": "Interactive Course", "difficulty": "Intermediate", "url": "https://www.kaggle.com/learn/advanced-sql", "estimated_hours": 8}
+    ]
+  },
+  {
+    "skill_name": "Statistics",
+    "milestone_project": "Conduct an end-to-end hypothesis testing and confidence interval analysis on a public A/B conversion dataset and write an executive summary.",
+    "resources": [
+      {"title": "StatQuest: Statistics Fundamentals", "provider": "StatQuest", "resource_type": "Video Series", "difficulty": "Beginner", "url": "https://statquest.org/video-index/", "estimated_hours": 10},
+      {"title": "Seeing Theory: Probability & Statistics", "provider": "Brown University", "resource_type": "Interactive Visuals", "difficulty": "Beginner", "url": "https://seeing-theory.brown.edu/", "estimated_hours": 6},
+      {"title": "Think Stats (Open Textbook)", "provider": "Green Tea Press", "resource_type": "Book", "difficulty": "Intermediate", "url": "https://greenteapress.com/wp/think-stats-2e/", "estimated_hours": 15}
+    ]
+  },
+  {
+    "skill_name": "Pandas & NumPy",
+    "milestone_project": "Clean and aggregate a messy 100k-row retail dataset using vectorized NumPy operations and Pandas groupby/merge pipelines.",
+    "resources": [
+      {"title": "Kaggle Learn: Pandas", "provider": "Kaggle", "resource_type": "Interactive Course", "difficulty": "Beginner", "url": "https://www.kaggle.com/learn/pandas", "estimated_hours": 4},
+      {"title": "Pandas User Guide: 10 Minutes to Pandas", "provider": "Pandas", "resource_type": "Documentation", "difficulty": "Beginner", "url": "https://pandas.pydata.org/docs/user_guide/10min.html", "estimated_hours": 3},
+      {"title": "NumPy Quickstart", "provider": "NumPy", "resource_type": "Documentation", "difficulty": "Beginner", "url": "https://numpy.org/doc/stable/user/quickstart.html", "estimated_hours": 4}
+    ]
+  },
+  {
+    "skill_name": "NumPy",
+    "milestone_project": "Implement vectorized matrix normalization, cosine similarity, and sliding-window rolling statistics using pure NumPy broadcasting.",
+    "resources": [
+      {"title": "NumPy Quickstart", "provider": "NumPy", "resource_type": "Documentation", "difficulty": "Beginner", "url": "https://numpy.org/doc/stable/user/quickstart.html", "estimated_hours": 4},
+      {"title": "NumPy: Absolute Basics for Beginners", "provider": "NumPy", "resource_type": "Guide", "difficulty": "Beginner", "url": "https://numpy.org/doc/stable/user/absolute_beginners.html", "estimated_hours": 4}
+    ]
+  },
+  {
+    "skill_name": "Pandas",
+    "milestone_project": "Build a multi-table customer cohort & retention analyzer using Pandas merge, groupby, pivot_table, and time-series resampling.",
+    "resources": [
+      {"title": "Kaggle Learn: Pandas", "provider": "Kaggle", "resource_type": "Interactive Course", "difficulty": "Beginner", "url": "https://www.kaggle.com/learn/pandas", "estimated_hours": 4},
+      {"title": "Pandas User Guide: 10 Minutes to Pandas", "provider": "Pandas", "resource_type": "Documentation", "difficulty": "Beginner", "url": "https://pandas.pydata.org/docs/user_guide/10min.html", "estimated_hours": 3}
+    ]
+  },
+  {
+    "skill_name": "Data Cleaning & EDA",
+    "milestone_project": "Produce a reproducible EDA notebook handling missing values, outlier detection, distribution checks, and correlation heatmaps.",
+    "resources": [
+      {"title": "Kaggle Learn: Data Cleaning", "provider": "Kaggle", "resource_type": "Interactive Course", "difficulty": "Beginner", "url": "https://www.kaggle.com/learn/data-cleaning", "estimated_hours": 4}
+    ]
+  },
+  {
+    "skill_name": "Data Visualization",
+    "milestone_project": "Create an interactive multi-chart analytical report comparing cohort retention and revenue trends using Matplotlib, Seaborn, and Plotly.",
+    "resources": [
+      {"title": "Kaggle Learn: Data Visualization", "provider": "Kaggle", "resource_type": "Interactive Course", "difficulty": "Beginner", "url": "https://www.kaggle.com/learn/data-visualization", "estimated_hours": 4},
+      {"title": "Plotly Python Graphing Library", "provider": "Plotly", "resource_type": "Documentation", "difficulty": "Intermediate", "url": "https://plotly.com/python/", "estimated_hours": 5}
+    ]
+  },
+  {
+    "skill_name": "Machine Learning",
+    "milestone_project": "Train, compare, and tune regression and classification pipelines (Linear/Logistic Regression, Random Forest, Gradient Boosting) using Scikit-learn Pipelines.",
+    "resources": [
+      {"title": "Kaggle Learn: Intro to Machine Learning", "provider": "Kaggle", "resource_type": "Interactive Course", "difficulty": "Beginner", "url": "https://www.kaggle.com/learn/intro-to-machine-learning", "estimated_hours": 6},
+      {"title": "Scikit-learn User Guide", "provider": "Scikit-learn", "resource_type": "Documentation", "difficulty": "Intermediate", "url": "https://scikit-learn.org/stable/user_guide.html", "estimated_hours": 14},
+      {"title": "Google Machine Learning Crash Course", "provider": "Google", "resource_type": "Course", "difficulty": "Intermediate", "url": "https://developers.google.com/machine-learning/crash-course", "estimated_hours": 15}
+    ]
+  },
+  {
+    "skill_name": "Feature Engineering",
+    "milestone_project": "Improve baseline tabular model ROC-AUC by designing interaction features, target/one-hot encoding, and leakage-safe ColumnTransformer pipelines.",
+    "resources": [
+      {"title": "Kaggle Learn: Feature Engineering", "provider": "Kaggle", "resource_type": "Interactive Course", "difficulty": "Intermediate", "url": "https://www.kaggle.com/learn/feature-engineering", "estimated_hours": 5}
+    ]
+  },
+  {
+    "skill_name": "Model Evaluation",
+    "milestone_project": "Implement stratified k-fold cross-validation, ROC-AUC, PR-AUC, calibration curves, and error analysis for an imbalanced fraud dataset.",
+    "resources": [
+      {"title": "Scikit-learn: Model Evaluation & Scoring", "provider": "Scikit-learn", "resource_type": "Documentation", "difficulty": "Intermediate", "url": "https://scikit-learn.org/stable/modules/model_evaluation.html", "estimated_hours": 6}
+    ]
+  },
+  {
+    "skill_name": "Deep Learning",
+    "milestone_project": "Build and train a PyTorch neural network classifier from scratch with DataLoaders, dropout/batchnorm, and learning rate scheduling.",
+    "resources": [
+      {"title": "PyTorch: Learn the Basics", "provider": "PyTorch", "resource_type": "Tutorial", "difficulty": "Intermediate", "url": "https://pytorch.org/tutorials/beginner/basics/intro.html", "estimated_hours": 10},
+      {"title": "Practical Deep Learning for Coders", "provider": "fast.ai", "resource_type": "Course", "difficulty": "Intermediate", "url": "https://course.fast.ai/", "estimated_hours": 20}
+    ]
+  },
+  {
+    "skill_name": "NLP",
+    "milestone_project": "Build a multi-class support ticket classifier and named entity extractor using spaCy and TF-IDF + Transformer embeddings.",
+    "resources": [
+      {"title": "spaCy 101: Everything You Need to Know", "provider": "Explosion / spaCy", "resource_type": "Documentation", "difficulty": "Intermediate", "url": "https://spacy.io/usage/spacy-101", "estimated_hours": 5},
+      {"title": "Hugging Face NLP Course", "provider": "Hugging Face", "resource_type": "Course", "difficulty": "Intermediate", "url": "https://huggingface.co/learn/nlp-course", "estimated_hours": 16}
+    ]
+  },
+  {
+    "skill_name": "LLMs & Prompt Engineering",
+    "milestone_project": "Build a Retrieval-Augmented Generation (RAG) document Q&A assistant with chunking, vector search, grounded citations, and automated evals.",
+    "resources": [
+      {"title": "Prompt Engineering Guide", "provider": "DAIR.AI", "resource_type": "Guide", "difficulty": "Intermediate", "url": "https://www.promptingguide.ai/", "estimated_hours": 6},
+      {"title": "Hugging Face Transformers Docs", "provider": "Hugging Face", "resource_type": "Documentation", "difficulty": "Advanced", "url": "https://huggingface.co/docs/transformers/index", "estimated_hours": 10}
+    ]
+  },
+  {
+    "skill_name": "MLOps & Model Deployment",
+    "milestone_project": "Package a trained Scikit-learn model in a FastAPI inference service inside Docker with input validation, logging, and automated tests.",
+    "resources": [
+      {"title": "Made With ML: MLOps Course", "provider": "Made With ML", "resource_type": "Course", "difficulty": "Intermediate", "url": "https://madewithml.com/", "estimated_hours": 16},
+      {"title": "MLflow Quickstart", "provider": "MLflow", "resource_type": "Documentation", "difficulty": "Intermediate", "url": "https://mlflow.org/docs/latest/getting-started/index.html", "estimated_hours": 4}
+    ]
+  },
+  {
+    "skill_name": "Power BI",
+    "milestone_project": "Build an interactive sales & churn Power BI dashboard using star-schema modeling, Power Query transformations, and DAX time-intelligence measures.",
+    "resources": [
+      {"title": "Microsoft Learn: Power BI Path", "provider": "Microsoft", "resource_type": "Course", "difficulty": "Beginner", "url": "https://learn.microsoft.com/en-us/training/powerplatform/power-bi", "estimated_hours": 12}
+    ]
+  },
+  {
+    "skill_name": "Tableau",
+    "milestone_project": "Publish a Tableau Public executive workbook with calculated fields, LOD expressions, and interactive drill-down filters.",
+    "resources": [
+      {"title": "Tableau Free Training Videos", "provider": "Tableau", "resource_type": "Video Course", "difficulty": "Beginner", "url": "https://www.tableau.com/learn/training", "estimated_hours": 8}
+    ]
+  },
+  {
+    "skill_name": "Excel",
+    "milestone_project": "Create an automated cohort & financial KPI workbook using XLOOKUP, INDEX-MATCH, PivotTables, and conditional formatting.",
+    "resources": [
+      {"title": "Microsoft Excel Video Training", "provider": "Microsoft", "resource_type": "Documentation", "difficulty": "Beginner", "url": "https://support.microsoft.com/en-us/excel", "estimated_hours": 6}
+    ]
+  },
+  {
+    "skill_name": "ETL & Data Pipelines",
+    "milestone_project": "Build an idempotent Python + SQL ETL pipeline that ingests API JSON records, validates schema quality, and loads partitioned tables.",
+    "resources": [
+      {"title": "Apache Airflow Tutorial", "provider": "Apache Airflow", "resource_type": "Documentation", "difficulty": "Intermediate", "url": "https://airflow.apache.org/docs/apache-airflow/stable/tutorial/index.html", "estimated_hours": 8}
+    ]
+  },
+  {
+    "skill_name": "Apache Spark",
+    "milestone_project": "Process a multi-gigabyte clickstream dataset with PySpark DataFrames, partitioning, and Parquet output optimizations.",
+    "resources": [
+      {"title": "PySpark Quickstart", "provider": "Apache Spark", "resource_type": "Documentation", "difficulty": "Intermediate", "url": "https://spark.apache.org/docs/latest/api/python/getting_started/index.html", "estimated_hours": 10}
+    ]
+  },
+  {
+    "skill_name": "Data Modeling",
+    "milestone_project": "Design a Kimball star schema (fact and dimension tables) for an order fulfillment warehouse with Slowly Changing Dimensions.",
+    "resources": [
+      {"title": "dbt Learn: Data Modeling Fundamentals", "provider": "dbt Labs", "resource_type": "Course", "difficulty": "Intermediate", "url": "https://courses.getdbt.com/", "estimated_hours": 8}
+    ]
+  },
+  {
+    "skill_name": "Data Warehousing",
+    "milestone_project": "Build a cloud analytical warehouse layer with clustered/partitioned tables and dbt transformation tests.",
+    "resources": [
+      {"title": "Google BigQuery Documentation", "provider": "Google Cloud", "resource_type": "Documentation", "difficulty": "Intermediate", "url": "https://cloud.google.com/bigquery/docs", "estimated_hours": 8}
+    ]
+  },
+  {
+    "skill_name": "REST APIs",
+    "milestone_project": "Design and document a versioned REST API with pagination, authentication, proper HTTP status codes, and OpenAPI schema.",
+    "resources": [
+      {"title": "FastAPI Official Tutorial", "provider": "FastAPI", "resource_type": "Documentation", "difficulty": "Beginner", "url": "https://fastapi.tiangolo.com/tutorial/", "estimated_hours": 8}
+    ]
+  },
+  {
+    "skill_name": "FastAPI / Django",
+    "milestone_project": "Develop a full CRUD backend service with FastAPI, SQLAlchemy ORM, Pydantic validation, and JWT authentication.",
+    "resources": [
+      {"title": "FastAPI User Guide", "provider": "FastAPI", "resource_type": "Documentation", "difficulty": "Intermediate", "url": "https://fastapi.tiangolo.com/", "estimated_hours": 10},
+      {"title": "Django Official Tutorial", "provider": "Django", "resource_type": "Documentation", "difficulty": "Intermediate", "url": "https://docs.djangoproject.com/en/stable/intro/tutorial01/", "estimated_hours": 12}
+    ]
+  },
+  {
+    "skill_name": "Java",
+    "milestone_project": "Build a multi-threaded task scheduler CLI application in Java 17 using Collections, Streams, Exceptions, and unit tests.",
+    "resources": [
+      {"title": "Dev.java: Learn Java", "provider": "Oracle", "resource_type": "Documentation", "difficulty": "Beginner", "url": "https://dev.java/learn/", "estimated_hours": 14}
+    ]
+  },
+  {
+    "skill_name": "Spring Boot",
+    "milestone_project": "Create a Spring Boot REST microservice backed by PostgreSQL with Spring Data JPA, validation, and integration tests.",
+    "resources": [
+      {"title": "Spring Boot Guides", "provider": "Spring", "resource_type": "Tutorial", "difficulty": "Intermediate", "url": "https://spring.io/guides", "estimated_hours": 12}
+    ]
+  },
+  {
+    "skill_name": "OOP",
+    "milestone_project": "Refactor a procedural codebase into clean SOLID-compliant classes using interfaces, composition, and design patterns.",
+    "resources": [
+      {"title": "Refactoring Guru: Design Patterns", "provider": "Refactoring Guru", "resource_type": "Guide", "difficulty": "Intermediate", "url": "https://refactoring.guru/design-patterns", "estimated_hours": 8}
+    ]
+  },
+  {
+    "skill_name": "Data Structures & Algorithms",
+    "milestone_project": "Implement core structures (hash map, heap, trie, graph BFS/DFS) and solve 30 curated medium-level algorithmic problems.",
+    "resources": [
+      {"title": "NeetCode Roadmap", "provider": "NeetCode", "resource_type": "Practice Roadmap", "difficulty": "Intermediate", "url": "https://neetcode.io/roadmap", "estimated_hours": 25}
+    ]
+  },
+  {
+    "skill_name": "Git",
+    "milestone_project": "Manage a collaborative repository workflow using feature branches, rebasing, pull request reviews, and resolving merge conflicts.",
+    "resources": [
+      {"title": "Pro Git Book", "provider": "Git SCM", "resource_type": "Book", "difficulty": "Beginner", "url": "https://git-scm.com/book/en/v2", "estimated_hours": 6}
+    ]
+  },
+  {
+    "skill_name": "Unit Testing",
+    "milestone_project": "Achieve >85% meaningful test coverage with pytest fixtures, parametrized tests, and API integration mocks.",
+    "resources": [
+      {"title": "Pytest Getting Started", "provider": "Pytest", "resource_type": "Documentation", "difficulty": "Beginner", "url": "https://docs.pytest.org/en/stable/getting-started.html", "estimated_hours": 5}
+    ]
+  },
+  {
+    "skill_name": "Docker",
+    "milestone_project": "Write a multi-stage Dockerfile and Docker Compose stack orchestrating a Python API, React frontend, and PostgreSQL database.",
+    "resources": [
+      {"title": "Docker Official Getting Started", "provider": "Docker", "resource_type": "Documentation", "difficulty": "Beginner", "url": "https://docs.docker.com/get-started/", "estimated_hours": 6}
+    ]
+  },
+  {
+    "skill_name": "Kubernetes",
+    "milestone_project": "Deploy a containerized API on a local Kubernetes cluster using Deployments, Services, ConfigMaps, and liveness probes.",
+    "resources": [
+      {"title": "Kubernetes Basics", "provider": "Kubernetes", "resource_type": "Tutorial", "difficulty": "Intermediate", "url": "https://kubernetes.io/docs/tutorials/kubernetes-basics/", "estimated_hours": 10}
+    ]
+  },
+  {
+    "skill_name": "AWS / Cloud Platforms",
+    "milestone_project": "Deploy a static frontend + containerized backend + managed RDS database on cloud infrastructure with least-privilege IAM roles.",
+    "resources": [
+      {"title": "AWS Skill Builder: Cloud Practitioner Essentials", "provider": "AWS", "resource_type": "Course", "difficulty": "Beginner", "url": "https://explore.skillbuilder.aws/", "estimated_hours": 12}
+    ]
+  },
+  {
+    "skill_name": "Terraform & IaC",
+    "milestone_project": "Provision a reproducible VPC, subnet, security group, and compute instance stack using modular Terraform configurations.",
+    "resources": [
+      {"title": "HashiCorp Terraform Tutorials", "provider": "HashiCorp", "resource_type": "Tutorial", "difficulty": "Intermediate", "url": "https://developer.hashicorp.com/terraform/tutorials", "estimated_hours": 8}
+    ]
+  },
+  {
+    "skill_name": "CI/CD",
+    "milestone_project": "Configure a GitHub Actions pipeline that runs linting, unit tests, Docker image builds, and deployment checks on every pull request.",
+    "resources": [
+      {"title": "GitHub Actions Quickstart", "provider": "GitHub", "resource_type": "Documentation", "difficulty": "Beginner", "url": "https://docs.github.com/en/actions/quickstart", "estimated_hours": 4}
+    ]
+  },
+  {
+    "skill_name": "Linux",
+    "milestone_project": "Write bash monitoring and log-parsing scripts using grep, awk, sed, systemd, and SSH key hardening.",
+    "resources": [
+      {"title": "Linux Journey", "provider": "Linux Journey", "resource_type": "Interactive Guide", "difficulty": "Beginner", "url": "https://linuxjourney.com/", "estimated_hours": 8}
+    ]
+  },
+  {
+    "skill_name": "Networking & Security",
+    "milestone_project": "Design a segmented VPC architecture with public/private subnets, NAT gateway, TLS termination, and IAM policy audits.",
+    "resources": [
+      {"title": "Cloudflare Learning Center: Networking & Security", "provider": "Cloudflare", "resource_type": "Guide", "difficulty": "Beginner", "url": "https://www.cloudflare.com/learning/", "estimated_hours": 6}
+    ]
+  },
+  {
+    "skill_name": "Business Communication",
+    "milestone_project": "Deliver a 5-slide executive recommendation memo translating technical metrics into revenue/cost impact for non-technical stakeholders.",
+    "resources": [
+      {"title": "Google Data Analytics: Share Data Through Visualization", "provider": "Coursera / Google", "resource_type": "Guide", "difficulty": "Beginner", "url": "https://www.coursera.org/professional-certificates/google-data-analytics", "estimated_hours": 6}
+    ]
+  },
+  {
+    "skill_name": "Requirements Analysis",
+    "milestone_project": "Author a complete Business Requirements Document (BRD) with user stories, acceptance criteria, and process flow diagrams.",
+    "resources": [
+      {"title": "Atlassian Agile Coach: User Stories", "provider": "Atlassian", "resource_type": "Guide", "difficulty": "Beginner", "url": "https://www.atlassian.com/agile/project-management/user-stories", "estimated_hours": 4}
+    ]
+  },
+  {
+    "skill_name": "KPI & Dashboard Design",
+    "milestone_project": "Define a North Star metric tree and executive KPI scorecard with clear definitions, grain, and target thresholds.",
+    "resources": [
+      {"title": "Storytelling with Data Blog", "provider": "Storytelling with Data", "resource_type": "Articles", "difficulty": "Beginner", "url": "https://www.storytellingwithdata.com/blog", "estimated_hours": 5}
+    ]
+  }
+]

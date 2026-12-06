@@ -1,0 +1,599 @@
+[
+  {
+    "skill_name": "Python",
+    "difficulty": "Beginner",
+    "question_type": "mcq",
+    "question_text": "Which Python data structure preserves insertion order, allows duplicate elements, and is mutable?",
+    "code_snippet": null,
+    "options": ["tuple", "list", "set", "frozenset"],
+    "correct_answer": "list",
+    "explanation": "A Python list is ordered, mutable, and permits duplicate values. Tuples are immutable, and sets do not allow duplicates."
+  },
+  {
+    "skill_name": "Python",
+    "difficulty": "Beginner",
+    "question_type": "code",
+    "question_text": "What is the output of the following Python snippet?",
+    "code_snippet": "nums = [1, 2, 3, 4]\nres = [x * 2 for x in nums if x % 2 == 0]\nprint(res)",
+    "options": ["[2, 4, 6, 8]", "[4, 8]", "[2, 6]", "[4, 6]"],
+    "correct_answer": "[4, 8]",
+    "explanation": "The list comprehension filters even numbers (2 and 4) and doubles each, yielding [4, 8]."
+  },
+  {
+    "skill_name": "Python",
+    "difficulty": "Intermediate",
+    "question_type": "code",
+    "question_text": "What happens when this Python function is called twice without passing the second argument?",
+    "code_snippet": "def add_item(item, bucket=[]):\n    bucket.append(item)\n    return bucket\n\nprint(add_item('a'))\nprint(add_item('b'))",
+    "options": ["['a'] then ['b']", "['a'] then ['a', 'b']", "Raises TypeError", "['b'] then ['b']"],
+    "correct_answer": "['a'] then ['a', 'b']",
+    "explanation": "Default mutable arguments are evaluated once at function definition time, so the same list is reused across calls."
+  },
+  {
+    "skill_name": "Python",
+    "difficulty": "Intermediate",
+    "question_type": "mcq",
+    "question_text": "Why should files in Python be opened using a `with open(...) as f:` context manager?",
+    "code_snippet": null,
+    "options": [
+      "It automatically parses JSON into dictionaries",
+      "It guarantees the file handle is closed even if an exception occurs",
+      "It loads the file asynchronously on a background thread",
+      "It bypasses OS file permissions"
+    ],
+    "correct_answer": "It guarantees the file handle is closed even if an exception occurs",
+    "explanation": "Context managers invoke `__exit__` automatically upon leaving the block, ensuring deterministic resource cleanup."
+  },
+  {
+    "skill_name": "Python",
+    "difficulty": "Advanced",
+    "question_type": "mcq",
+    "question_text": "What is the key advantage of a Python generator (`yield`) over returning a full list for large datasets?",
+    "code_snippet": null,
+    "options": [
+      "Generators run across multiple CPU cores automatically",
+      "Generators produce items lazily one at a time, keeping memory usage O(1)",
+      "Generators support O(1) random indexing like lists",
+      "Generators bypass the Global Interpreter Lock"
+    ],
+    "correct_answer": "Generators produce items lazily one at a time, keeping memory usage O(1)",
+    "explanation": "Lazy evaluation avoids allocating the entire sequence in memory at once."
+  },
+  {
+    "skill_name": "Python",
+    "difficulty": "Advanced",
+    "question_type": "code",
+    "question_text": "What will be printed by the following OOP inheritance snippet?",
+    "code_snippet": "class Base:\n    def greet(self):\n        return 'Base'\n\nclass Child(Base):\n    def greet(self):\n        return super().greet() + '->Child'\n\nprint(Child().greet())",
+    "options": ["Base", "Child", "Base->Child", "Raises AttributeError"],
+    "correct_answer": "Base->Child",
+    "explanation": "`super().greet()` delegates to the parent class `Base.greet()` according to the Method Resolution Order (MRO)."
+  },
+
+  {
+    "skill_name": "SQL",
+    "difficulty": "Beginner",
+    "question_type": "mcq",
+    "question_text": "Which SQL clause filters groups created by `GROUP BY`?",
+    "code_snippet": null,
+    "options": ["WHERE", "HAVING", "ORDER BY", "DISTINCT"],
+    "correct_answer": "HAVING",
+    "explanation": "`WHERE` filters individual rows before grouping; `HAVING` filters aggregated groups after `GROUP BY`."
+  },
+  {
+    "skill_name": "SQL",
+    "difficulty": "Beginner",
+    "question_type": "mcq",
+    "question_text": "What does a `LEFT JOIN` between table `students` (left) and `assessments` (right) return?",
+    "code_snippet": null,
+    "options": [
+      "Only students who have at least one assessment",
+      "All students, with NULLs in assessment columns when no match exists",
+      "Only unmatched rows from both tables",
+      "A Cartesian product of both tables"
+    ],
+    "correct_answer": "All students, with NULLs in assessment columns when no match exists",
+    "explanation": "A LEFT JOIN preserves every row from the left table and fills unmatched right-table columns with NULL."
+  },
+  {
+    "skill_name": "SQL",
+    "difficulty": "Intermediate",
+    "question_type": "code",
+    "question_text": "Which window function assigns consecutive ranks with NO gaps when ties occur?",
+    "code_snippet": "SELECT name, score,\n       ______() OVER (ORDER BY score DESC) AS rnk\nFROM candidates;",
+    "options": ["ROW_NUMBER", "RANK", "DENSE_RANK", "NTILE"],
+    "correct_answer": "DENSE_RANK",
+    "explanation": "`RANK()` leaves gaps after ties (1, 1, 3), whereas `DENSE_RANK()` produces consecutive integers (1, 1, 2)."
+  },
+  {
+    "skill_name": "SQL",
+    "difficulty": "Intermediate",
+    "question_type": "mcq",
+    "question_text": "Why use a Common Table Expression (CTE) with `WITH` instead of deeply nested subqueries?",
+    "code_snippet": null,
+    "options": [
+      "CTEs automatically create permanent database indexes",
+      "CTEs improve readability and allow modular step-by-step query composition",
+      "CTEs disable transaction locks",
+      "CTEs allow writing Python inside SQL"
+    ],
+    "correct_answer": "CTEs improve readability and allow modular step-by-step query composition",
+    "explanation": "CTEs make complex multi-stage analytical queries clearer, maintainable, and support recursion when needed."
+  },
+  {
+    "skill_name": "SQL",
+    "difficulty": "Advanced",
+    "question_type": "mcq",
+    "question_text": "Which indexing strategy most directly speeds up `WHERE user_id = 42 AND created_at >= '2026-01-01'`?",
+    "code_snippet": null,
+    "options": [
+      "A composite B-tree index on (user_id, created_at)",
+      "A composite B-tree index on (created_at, user_id) only",
+      "Adding a DISTINCT keyword",
+      "Replacing VARCHAR with TEXT"
+    ],
+    "correct_answer": "A composite B-tree index on (user_id, created_at)",
+    "explanation": "Putting the equality predicate column (`user_id`) first and the range column (`created_at`) second lets the B-tree scan a tight contiguous range."
+  },
+
+  {
+    "skill_name": "Statistics",
+    "difficulty": "Beginner",
+    "question_type": "mcq",
+    "question_text": "When a dataset has extreme right-skewed outliers (e.g., executive salaries), which measure of central tendency is most robust?",
+    "code_snippet": null,
+    "options": ["Arithmetic Mean", "Median", "Range", "Variance"],
+    "correct_answer": "Median",
+    "explanation": "The median depends only on the middle rank(s) and is unaffected by extreme outlier magnitudes."
+  },
+  {
+    "skill_name": "Statistics",
+    "difficulty": "Beginner",
+    "question_type": "mcq",
+    "question_text": "In hypothesis testing, what does a p-value of 0.02 mean at significance level α = 0.05?",
+    "code_snippet": null,
+    "options": [
+      "There is a 2% probability that the alternative hypothesis is false",
+      "Assuming the null hypothesis is true, observing data at least this extreme has probability 0.02, so we reject H0",
+      "The effect size is guaranteed to be practically large",
+      "98% of the sample data supports H0"
+    ],
+    "correct_answer": "Assuming the null hypothesis is true, observing data at least this extreme has probability 0.02, so we reject H0",
+    "explanation": "A p-value is P(data as extreme or more | H0 is true). Since 0.02 < 0.05, we reject the null hypothesis."
+  },
+  {
+    "skill_name": "Statistics",
+    "difficulty": "Intermediate",
+    "question_type": "mcq",
+    "question_text": "Which error occurs when a statistical test rejects a null hypothesis that is actually true (a false positive)?",
+    "code_snippet": null,
+    "options": ["Type I error (α)", "Type II error (β)", "Sampling bias", "Multicollinearity"],
+    "correct_answer": "Type I error (α)",
+    "explanation": "Type I error is a false positive (rejecting true H0); Type II error is failing to reject a false H0."
+  },
+  {
+    "skill_name": "Statistics",
+    "difficulty": "Intermediate",
+    "question_type": "mcq",
+    "question_text": "According to the Central Limit Theorem, as sample size n increases, the sampling distribution of the sample mean approaches:",
+    "code_snippet": null,
+    "options": [
+      "A uniform distribution",
+      "A normal distribution with standard deviation σ / √n",
+      "A Poisson distribution",
+      "A bimodal distribution"
+    ],
+    "correct_answer": "A normal distribution with standard deviation σ / √n",
+    "explanation": "The CLT states that sample means become approximately normal with standard error σ / √n regardless of population shape (given finite variance)."
+  },
+  {
+    "skill_name": "Statistics",
+    "difficulty": "Advanced",
+    "question_type": "mcq",
+    "question_text": "If you run 20 independent A/B hypothesis tests at α = 0.05 without correction when no real effect exists, what is the risk?",
+    "code_snippet": null,
+    "options": [
+      "Zero false positives are expected",
+      "Multiple comparisons inflation: ~64% chance of at least one false positive unless corrected (e.g., Bonferroni/FDR)",
+      "Statistical power becomes 100%",
+      "Sample variance drops to zero"
+    ],
+    "correct_answer": "Multiple comparisons inflation: ~64% chance of at least one false positive unless corrected (e.g., Bonferroni/FDR)",
+    "explanation": "1 - (1 - 0.05)^20 ≈ 0.6415, illustrating the multiple testing problem."
+  },
+
+  {
+    "skill_name": "Machine Learning",
+    "difficulty": "Beginner",
+    "question_type": "mcq",
+    "question_text": "Why do we split data into training and test sets before fitting a supervised model?",
+    "code_snippet": null,
+    "options": [
+      "To double the dataset size",
+      "To evaluate how well the model generalizes to unseen data",
+      "To avoid needing feature scaling",
+      "To eliminate class imbalance automatically"
+    ],
+    "correct_answer": "To evaluate how well the model generalizes to unseen data",
+    "explanation": "Evaluating on held-out test data detects overfitting that training accuracy hides."
+  },
+  {
+    "skill_name": "Machine Learning",
+    "difficulty": "Beginner",
+    "question_type": "mcq",
+    "question_text": "A model achieves 99% accuracy on the training set but only 61% accuracy on the validation set. This is a classic sign of:",
+    "code_snippet": null,
+    "options": ["Underfitting (high bias)", "Overfitting (high variance)", "Perfect calibration", "Data normalization"],
+    "correct_answer": "Overfitting (high variance)",
+    "explanation": "Large gap between strong training performance and weak validation performance indicates overfitting to training noise."
+  },
+  {
+    "skill_name": "Machine Learning",
+    "difficulty": "Intermediate",
+    "question_type": "mcq",
+    "question_text": "For an imbalanced binary fraud detection dataset (99% legitimate, 1% fraud), which metric is most misleading?",
+    "code_snippet": null,
+    "options": ["Precision-Recall AUC", "F1-Score", "Raw Accuracy", "Recall on the minority class"],
+    "correct_answer": "Raw Accuracy",
+    "explanation": "A trivial classifier predicting 'legitimate' for every row achieves 99% raw accuracy while catching 0% of fraud."
+  },
+  {
+    "skill_name": "Machine Learning",
+    "difficulty": "Intermediate",
+    "question_type": "code",
+    "question_text": "What bug exists in the following Scikit-learn preprocessing workflow?",
+    "code_snippet": "scaler = StandardScaler()\nX_scaled = scaler.fit_transform(X)\nX_train, X_test, y_train, y_test = train_test_split(X_scaled, y, test_size=0.2)",
+    "options": [
+      "StandardScaler cannot scale NumPy arrays",
+      "Data leakage: fitting the scaler before train_test_split leaks test-set mean/variance into training",
+      "test_size=0.2 is invalid in scikit-learn",
+      "y must also be scaled with StandardScaler"
+    ],
+    "correct_answer": "Data leakage: fitting the scaler before train_test_split leaks test-set mean/variance into training",
+    "explanation": "Always split first (or wrap inside a Pipeline) and call `fit_transform` only on `X_train`, then `transform` on `X_test`."
+  },
+  {
+    "skill_name": "Machine Learning",
+    "difficulty": "Advanced",
+    "question_type": "mcq",
+    "question_text": "How does L1 (Lasso) regularization differ from L2 (Ridge) regularization?",
+    "code_snippet": null,
+    "options": [
+      "L1 adds squared weights and never zeros coefficients",
+      "L1 penalizes absolute weight magnitudes and produces sparse models by driving irrelevant feature weights to exact zero",
+      "L2 performs automatic clustering",
+      "L1 increases model variance"
+    ],
+    "correct_answer": "L1 penalizes absolute weight magnitudes and produces sparse models by driving irrelevant feature weights to exact zero",
+    "explanation": "The diamond-shaped L1 constraint region hits axes at corners, naturally yielding zero coefficients (embedded feature selection)."
+  },
+
+  {
+    "skill_name": "Deep Learning",
+    "difficulty": "Beginner",
+    "question_type": "mcq",
+    "question_text": "Why are non-linear activation functions (such as ReLU) essential between hidden layers of a neural network?",
+    "code_snippet": null,
+    "options": [
+      "Without non-linearities, stacked linear layers collapse into a single linear transformation",
+      "ReLU converts images into SQL tables",
+      "Activations eliminate the need for backpropagation",
+      "ReLU forces all weights to remain positive"
+    ],
+    "correct_answer": "Without non-linearities, stacked linear layers collapse into a single linear transformation",
+    "explanation": "A composition of linear functions is still linear; non-linear activations enable universal function approximation."
+  },
+  {
+    "skill_name": "Deep Learning",
+    "difficulty": "Intermediate",
+    "question_type": "mcq",
+    "question_text": "In PyTorch training loops, why must `optimizer.zero_grad()` be called before `loss.backward()` on each batch?",
+    "code_snippet": null,
+    "options": [
+      "To reset model weights to zero",
+      "Because PyTorch accumulates gradients into `.grad` buffers by default across backward passes",
+      "To move tensors from GPU to CPU",
+      "To freeze BatchNorm layers"
+    ],
+    "correct_answer": "Because PyTorch accumulates gradients into `.grad` buffers by default across backward passes",
+    "explanation": "Without clearing `.grad`, gradients from previous mini-batches add onto the current batch's gradients."
+  },
+  {
+    "skill_name": "Deep Learning",
+    "difficulty": "Advanced",
+    "question_type": "mcq",
+    "question_text": "What problem do residual skip connections (`x + F(x)`) solve in very deep neural networks?",
+    "code_snippet": null,
+    "options": [
+      "They eliminate the need for a loss function",
+      "They alleviate vanishing gradients and optimization degradation by providing an unimpeded gradient highway",
+      "They replace attention heads in Transformers",
+      "They compress weights into 1-bit integers"
+    ],
+    "correct_answer": "They alleviate vanishing gradients and optimization degradation by providing an unimpeded gradient highway",
+    "explanation": "Skip connections allow gradients to flow directly through identity paths during backpropagation."
+  },
+
+  {
+    "skill_name": "NLP",
+    "difficulty": "Beginner",
+    "question_type": "mcq",
+    "question_text": "In TF-IDF weighting, what happens to a word like 'the' that appears in nearly every document?",
+    "code_snippet": null,
+    "options": [
+      "Its IDF weight is high",
+      "Its IDF weight approaches zero, down-weighting uninformative common words",
+      "It is duplicated into bigrams",
+      "Its TF-IDF score becomes negative"
+    ],
+    "correct_answer": "Its IDF weight approaches zero, down-weighting uninformative common words",
+    "explanation": "Inverse Document Frequency log(N / df) shrinks toward 0 as document frequency df approaches total documents N."
+  },
+  {
+    "skill_name": "NLP",
+    "difficulty": "Intermediate",
+    "question_type": "mcq",
+    "question_text": "Why do Sentence Transformers outperform bag-of-words TF-IDF on skill matching between 'PyTorch' and 'Neural Networks'?",
+    "code_snippet": null,
+    "options": [
+      "They only count exact character matches",
+      "They map semantically related terms into nearby dense embedding vectors",
+      "They require zero training data",
+      "They remove all punctuation and stop here"
+    ],
+    "correct_answer": "They map semantically related terms into nearby dense embedding vectors",
+    "explanation": "Dense contextual embeddings capture semantic relatedness even when exact keywords do not overlap."
+  },
+  {
+    "skill_name": "LLMs & Prompt Engineering",
+    "difficulty": "Intermediate",
+    "question_type": "mcq",
+    "question_text": "What is the primary purpose of Retrieval-Augmented Generation (RAG) in enterprise LLM applications?",
+    "code_snippet": null,
+    "options": [
+      "To retrain all LLM weights on every user query",
+      "To ground model responses in retrieved up-to-date external documents, reducing hallucinations",
+      "To increase token latency intentionally",
+      "To disable system prompts"
+    ],
+    "correct_answer": "To ground model responses in retrieved up-to-date external documents, reducing hallucinations",
+    "explanation": "RAG injects relevant retrieved context at inference time without expensive weight updates."
+  },
+
+  {
+    "skill_name": "Power BI",
+    "difficulty": "Beginner",
+    "question_type": "mcq",
+    "question_text": "Which Power BI language is used to write calculated measures like Year-over-Year revenue growth?",
+    "code_snippet": null,
+    "options": ["SQL", "DAX", "CSS", "M / Regex only"],
+    "correct_answer": "DAX",
+    "explanation": "DAX (Data Analysis Expressions) is Power BI's formula language for dynamic measures and calculated columns."
+  },
+  {
+    "skill_name": "Power BI",
+    "difficulty": "Intermediate",
+    "question_type": "mcq",
+    "question_text": "Why is a Star Schema (central fact table + dimension tables) preferred over a single flat wide table in Power BI?",
+    "code_snippet": null,
+    "options": [
+      "It forces many-to-many bidirectional filters everywhere",
+      "It simplifies filter propagation, reduces VertiPaq memory footprint, and avoids ambiguous DAX behavior",
+      "Power BI cannot load CSV files without star schemas",
+      "It disables slicers"
+    ],
+    "correct_answer": "It simplifies filter propagation, reduces VertiPaq memory footprint, and avoids ambiguous DAX behavior",
+    "explanation": "Clean one-to-many star schemas optimize compression and filter context evaluation."
+  },
+  {
+    "skill_name": "Excel",
+    "difficulty": "Beginner",
+    "question_type": "mcq",
+    "question_text": "Which Excel feature summarizes large transactional tables by dynamically grouping rows, columns, and aggregations?",
+    "code_snippet": null,
+    "options": ["Conditional Formatting", "PivotTable", "Goal Seek", "Data Validation"],
+    "correct_answer": "PivotTable",
+    "explanation": "PivotTables interactively slice, group, and aggregate tabular records without writing complex formulas."
+  },
+  {
+    "skill_name": "Excel",
+    "difficulty": "Intermediate",
+    "question_type": "mcq",
+    "question_text": "What advantage does `XLOOKUP` have over classic `VLOOKUP`?",
+    "code_snippet": null,
+    "options": [
+      "XLOOKUP can look up values to the left, defaults to exact match, and does not break when columns are inserted",
+      "XLOOKUP only works on sorted numeric columns",
+      "XLOOKUP replaces PivotTables",
+      "XLOOKUP requires VBA macros"
+    ],
+    "correct_answer": "XLOOKUP can look up values to the left, defaults to exact match, and does not break when columns are inserted",
+    "explanation": "XLOOKUP avoids hardcoded column index numbers and supports bidirectional lookups with exact match by default."
+  },
+
+  {
+    "skill_name": "Pandas & NumPy",
+    "difficulty": "Beginner",
+    "question_type": "code",
+    "question_text": "What does `df.isna().sum()` return in Pandas?",
+    "code_snippet": "import pandas as pd\ndf = pd.DataFrame({'a': [1, None, 3], 'b': [None, None, 2]})\nprint(df.isna().sum().to_dict())",
+    "options": ["{'a': 1, 'b': 2}", "{'a': 2, 'b': 1}", "3", "{'a': 3, 'b': 3}"],
+    "correct_answer": "{'a': 1, 'b': 2}",
+    "explanation": "`.isna()` produces boolean masks and `.sum()` counts `True` (missing) values per column."
+  },
+  {
+    "skill_name": "Pandas & NumPy",
+    "difficulty": "Intermediate",
+    "question_type": "mcq",
+    "question_text": "Why are vectorized NumPy/Pandas operations dramatically faster than `df.iterrows()` loops?",
+    "code_snippet": null,
+    "options": [
+      "Vectorized operations execute in compiled C loops over contiguous typed arrays without per-row Python object overhead",
+      "iterrows() runs across remote servers",
+      "Vectorized operations skip floating-point arithmetic",
+      "iterrows() sorts the DataFrame on every row"
+    ],
+    "correct_answer": "Vectorized operations execute in compiled C loops over contiguous typed arrays without per-row Python object overhead",
+    "explanation": "Vectorization avoids Python bytecode dispatch and Series creation on every iteration."
+  },
+
+  {
+    "skill_name": "REST APIs",
+    "difficulty": "Beginner",
+    "question_type": "mcq",
+    "question_text": "Which HTTP status code indicates that a request failed client-side input validation (or bad syntax)?",
+    "code_snippet": null,
+    "options": ["200 OK", "201 Created", "400 / 422 Client Error", "503 Service Unavailable"],
+    "correct_answer": "400 / 422 Client Error",
+    "explanation": "4xx status codes represent client errors (e.g., 400 Bad Request, 422 Unprocessable Entity)."
+  },
+  {
+    "skill_name": "REST APIs",
+    "difficulty": "Intermediate",
+    "question_type": "mcq",
+    "question_text": "Which HTTP methods are idempotent (repeating the identical request leaves server state the same as once)?",
+    "code_snippet": null,
+    "options": ["POST only", "GET, PUT, and DELETE", "POST and PATCH", "CONNECT only"],
+    "correct_answer": "GET, PUT, and DELETE",
+    "explanation": "GET, PUT, and DELETE are idempotent by HTTP specification, whereas POST typically creates new resources on each call."
+  },
+
+  {
+    "skill_name": "Docker",
+    "difficulty": "Beginner",
+    "question_type": "mcq",
+    "question_text": "What is the relationship between a Docker Image and a Docker Container?",
+    "code_snippet": null,
+    "options": [
+      "An image is a read-only blueprint/template; a container is a running instance of that image",
+      "A container is stored in git; an image is a virtual machine hypervisor",
+      "They are identical terms",
+      "Containers cannot run Python apps"
+    ],
+    "correct_answer": "An image is a read-only blueprint/template; a container is a running instance of that image",
+    "explanation": "Multiple isolated containers can be launched from a single immutable image."
+  },
+  {
+    "skill_name": "Docker",
+    "difficulty": "Intermediate",
+    "question_type": "mcq",
+    "question_text": "In a Dockerfile, why should `COPY requirements.txt .` and `RUN pip install ...` come BEFORE `COPY . .`?",
+    "code_snippet": null,
+    "options": [
+      "Docker fails to run pip if source files exist",
+      "To leverage Docker build layer caching so code edits don't reinstall all dependencies",
+      "To reduce container RAM limits",
+      "It is required by Linux permissions"
+    ],
+    "correct_answer": "To leverage Docker build layer caching so code edits don't reinstall all dependencies",
+    "explanation": "Ordering infrequently changed layers (dependencies) ahead of frequently changed layers (app code) speeds rebuilds."
+  },
+
+  {
+    "skill_name": "AWS / Cloud Platforms",
+    "difficulty": "Beginner",
+    "question_type": "mcq",
+    "question_text": "Which cloud principle states that a user or service should only be granted the exact permissions required to do its job?",
+    "code_snippet": null,
+    "options": ["Principle of Least Privilege", "Horizontal Autoscaling", "Eventual Consistency", "Blue-Green Deployment"],
+    "correct_answer": "Principle of Least Privilege",
+    "explanation": "Least privilege IAM policies minimize blast radius if credentials are compromised."
+  },
+  {
+    "skill_name": "AWS / Cloud Platforms",
+    "difficulty": "Intermediate",
+    "question_type": "mcq",
+    "question_text": "On AWS, which service provides managed object storage for datasets, model artifacts, and static assets?",
+    "code_snippet": null,
+    "options": ["Amazon EC2", "Amazon S3", "Amazon VPC", "AWS Lambda"],
+    "correct_answer": "Amazon S3",
+    "explanation": "Amazon S3 (Simple Storage Service) stores immutable objects with high durability."
+  },
+
+  {
+    "skill_name": "Java",
+    "difficulty": "Beginner",
+    "question_type": "mcq",
+    "question_text": "In Java, what is the difference between `==` and `.equals()` when comparing two `String` objects?",
+    "code_snippet": null,
+    "options": [
+      "`==` compares object references (memory addresses); `.equals()` compares character contents",
+      "Both always compare character contents",
+      "`.equals()` only works on primitives",
+      "`==` is slower than `.equals()`"
+    ],
+    "correct_answer": "`==` compares object references (memory addresses); `.equals()` compares character contents",
+    "explanation": "Always use `.equals()` for value equality on reference types like `String`."
+  },
+  {
+    "skill_name": "Java",
+    "difficulty": "Intermediate",
+    "question_type": "mcq",
+    "question_text": "Which Java `Map` implementation offers average O(1) lookup without guaranteeing key ordering?",
+    "code_snippet": null,
+    "options": ["TreeMap", "HashMap", "LinkedList", "PriorityQueue"],
+    "correct_answer": "HashMap",
+    "explanation": "`HashMap` uses hashing for average O(1) get/put, whereas `TreeMap` maintains sorted keys in O(log n)."
+  },
+
+  {
+    "skill_name": "OOP",
+    "difficulty": "Beginner",
+    "question_type": "mcq",
+    "question_text": "Which OOP principle bundles data and the methods operating on it while restricting direct external mutation?",
+    "code_snippet": null,
+    "options": ["Encapsulation", "Polymorphism", "Recursion", "Serialization"],
+    "correct_answer": "Encapsulation",
+    "explanation": "Encapsulation hides internal state behind well-defined public interfaces."
+  },
+  {
+    "skill_name": "Data Structures & Algorithms",
+    "difficulty": "Intermediate",
+    "question_type": "mcq",
+    "question_text": "What is the worst-case time complexity of searching for a target value using Binary Search on a sorted array of size n?",
+    "code_snippet": null,
+    "options": ["O(1)", "O(log n)", "O(n)", "O(n log n)"],
+    "correct_answer": "O(log n)",
+    "explanation": "Each comparison halves the remaining search interval, taking at most log2(n) steps."
+  },
+  {
+    "skill_name": "Git",
+    "difficulty": "Beginner",
+    "question_type": "mcq",
+    "question_text": "Which Git command creates and switches to a new feature branch named `feat/ml-eval`?",
+    "code_snippet": null,
+    "options": ["git checkout -b feat/ml-eval", "git merge feat/ml-eval", "git push origin main", "git reset --hard"],
+    "correct_answer": "git checkout -b feat/ml-eval",
+    "explanation": "`git checkout -b <branch>` (or `git switch -c <branch>`) creates and activates the new branch."
+  },
+  {
+    "skill_name": "ETL & Data Pipelines",
+    "difficulty": "Intermediate",
+    "question_type": "mcq",
+    "question_text": "What does it mean for an ETL pipeline task to be 'idempotent'?",
+    "code_snippet": null,
+    "options": [
+      "It can only execute once per year",
+      "Re-running the task for the same date partition produces the exact same final state without duplicate records",
+      "It deletes all historical tables automatically",
+      "It skips schema validation"
+    ],
+    "correct_answer": "Re-running the task for the same date partition produces the exact same final state without duplicate records",
+    "explanation": "Idempotency enables safe retries and backfills without corrupting downstream tables."
+  },
+  {
+    "skill_name": "Apache Spark",
+    "difficulty": "Intermediate",
+    "question_type": "mcq",
+    "question_text": "In Apache Spark, why are transformations like `.filter()` and `.select()` called 'lazy'?",
+    "code_snippet": null,
+    "options": [
+      "They fail silently on large files",
+      "Spark builds a logical execution DAG and only executes when an action (e.g., `.count()`, `.write()`) is invoked",
+      "They run exclusively on the driver node",
+      "They disable Catalyst optimization"
+    ],
+    "correct_answer": "Spark builds a logical execution DAG and only executes when an action (e.g., `.count()`, `.write()`) is invoked",
+    "explanation": "Lazy evaluation lets Spark's Catalyst optimizer push down predicates and minimize shuffles before executing."
+  }
+]
