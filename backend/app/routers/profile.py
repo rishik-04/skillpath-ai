@@ -68,6 +68,7 @@ def get_profile(
             "final_score": us.final_score,
             "is_verified": us.is_verified,
             "project_experience": us.project_experience,
+            "source": getattr(us, "source", "manual") or "manual",
             "has_assessment": question_counts.get(us.skill_id, 0) > 0,
             "updated_at": us.updated_at.isoformat() if us.updated_at else None,
         }
@@ -129,9 +130,18 @@ def update_profile_skills(
             .first()
         )
         if existing:
+            changed = (
+                float(existing.self_rating) != float(item.self_rating)
+                or (existing.project_experience or "") != (item.project_experience or "")
+            )
             existing.self_rating = float(item.self_rating)
             existing.project_experience = item.project_experience
             existing.final_score = compute_final_proficiency(existing.self_rating, existing.verified_score)
+            if item.source is not None:
+                if existing.verified_score is None and not existing.is_verified:
+                    existing.source = item.source
+            elif changed and existing.verified_score is None and not existing.is_verified:
+                existing.source = "manual"
         else:
             db.add(
                 UserSkill(
@@ -142,6 +152,7 @@ def update_profile_skills(
                     final_score=compute_final_proficiency(item.self_rating, None),
                     is_verified=False,
                     project_experience=item.project_experience,
+                    source=item.source or "manual",
                 )
             )
 

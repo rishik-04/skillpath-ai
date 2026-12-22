@@ -17,7 +17,11 @@ from app.models import (
     Skill,
     User,
 )
-from app.schemas import RoadmapGenerateRequest, RoadmapProgressRequest, RoadmapStageStatusRequest
+from app.schemas import (
+    RoadmapGenerateRequest,
+    RoadmapProgressRequest,
+    RoadmapStageStatusRequest,
+)
 from app.security import get_current_user
 from app.services.career_sync import create_or_refresh_roadmap
 from app.services.ml_registry import (
@@ -27,6 +31,7 @@ from app.services.ml_registry import (
     job_row_to_profile,
 )
 from ml.gap_engine import analyze_skill_gaps
+from ml.roadmap_engine import get_milestone_deliverables
 
 router = APIRouter(prefix="/api/roadmap", tags=["roadmap"])
 
@@ -104,6 +109,7 @@ def _serialize_roadmap(db: Session, roadmap: Roadmap) -> dict:
                 "status": item.status,
                 "action_summary": item.action_summary,
                 "milestone_project": item.milestone_project,
+                "deliverables": get_milestone_deliverables(sk.skill_name, sk.category),
                 "reassessment_required": item.reassessment_required,
                 "current_score": curr,
                 "is_verified": u_sk.get("is_verified", False),

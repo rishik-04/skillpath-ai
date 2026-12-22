@@ -43,6 +43,7 @@ export default function CareerDashboardView({
   const [evaluation, setEvaluation] = useState(null);
   const [history, setHistory] = useState([]);
   const [loading, setLoading] = useState(false);
+  const [showRankTip, setShowRankTip] = useState(false);
 
   const skillIdByName = {};
   for (const s of skillsCatalog) {
@@ -72,11 +73,19 @@ export default function CareerDashboardView({
     const activeId = profile.target_job_id || (jobs[0]?.job_id ?? "");
     if (activeId) {
       setSelectedJobId(activeId);
-      if (!evaluation || Number(evaluation.target_job_id) !== Number(activeId)) {
+      if (
+        !evaluation ||
+        Number(evaluation.target_job_id) !== Number(activeId) ||
+        Number(evaluation.profile_version) !== Number(profile.profile_version)
+      ) {
         runEvaluation(activeId);
       }
     }
-  }, [profile.target_job_id]);
+  }, [profile.target_job_id, profile.profile_version]);
+
+  const activeSkillsCount = (profile?.skills || []).filter(
+    (s) => Number(s.self_rating) > 0 || s.is_verified
+  ).length;
 
   const targetEval = evaluation?.target_evaluation;
   const allRoles = targetEval
@@ -100,6 +109,25 @@ export default function CareerDashboardView({
 
   return (
     <div className="space-y-6">
+      {activeSkillsCount === 0 && (
+        <div className="p-4 rounded-2xl bg-amber-50 border border-amber-200 text-amber-900 flex flex-wrap items-center justify-between gap-3 shadow-sm">
+          <div className="flex items-start gap-2.5 text-sm">
+            <AlertTriangle className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
+            <span>
+              You haven&apos;t added or rated any skills yet. Go to <strong>1. My Skills</strong> to rate your skills or upload your resume to calculate real career match scores.
+            </span>
+          </div>
+          <button
+            type="button"
+            onClick={() => onNavigate("skills")}
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold transition shrink-0"
+          >
+            Go to 1. My Skills
+            <ArrowRight className="w-3.5 h-3.5" />
+          </button>
+        </div>
+      )}
+
       {/* Step 3 Target Job Selection */}
       <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
         <div className="flex flex-wrap items-end justify-between gap-4">
@@ -279,60 +307,120 @@ export default function CareerDashboardView({
             </div>
           </div>
 
-          {/* Skill Gap Table */}
+          {/* Student-Facing Prioritized Skill Gap Table */}
           <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
-            <h3 className="text-lg font-bold text-slate-900 flex items-center gap-2 mb-4">
-              <AlertTriangle className="w-5 h-5 text-amber-500" />
-              Prioritized Skill Gap Analysis (Priority = Gap × Importance)
-            </h3>
+            <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
+              <div className="flex flex-wrap items-center gap-2.5">
+                <h3 className="text-lg font-bold text-slate-900 flex items-center gap-2">
+                  <AlertTriangle className="w-5 h-5 text-amber-500" />
+                  What to Learn Next (Ranked by Job Importance)
+                </h3>
+                <div className="relative inline-block">
+                  <button
+                    type="button"
+                    onClick={() => setShowRankTip((v) => !v)}
+                    onBlur={() => setTimeout(() => setShowRankTip(false), 150)}
+                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-indigo-50 text-xs font-semibold text-slate-600 hover:text-indigo-700 transition"
+                  >
+                    <Info className="w-3.5 h-3.5" />
+                    How we rank skills
+                  </button>
+                  {showRankTip && (
+                    <div className="absolute left-0 top-8 z-20 w-72 p-3 rounded-xl bg-slate-900 text-white text-xs leading-relaxed shadow-xl">
+                      Skills are ranked from highest to lowest impact using job importance weights and your remaining gap (
+                      <code className="text-emerald-300">Priority = Gap × Importance</code>), with Must-Have skills prioritized first.
+                    </div>
+                  )}
+                </div>
+              </div>
+              <span className="text-xs text-slate-500">
+                {gaps.filter((g) => g.gap_score > 0).length} skills to improve for {targetEval.job_title}
+              </span>
+            </div>
+
             <div className="overflow-x-auto">
               <table className="w-full text-sm">
                 <thead>
                   <tr className="border-b border-slate-200 text-left text-xs uppercase text-slate-500">
+                    <th className="py-3 pr-3 w-12">Rank</th>
                     <th className="py-3 pr-4">Skill</th>
-                    <th className="py-3 pr-4">Requirement</th>
-                    <th className="py-3 pr-4">Current</th>
-                    <th className="py-3 pr-4">Required</th>
-                    <th className="py-3 pr-4">Gap</th>
-                    <th className="py-3 pr-4">Priority</th>
-                    <th className="py-3 pr-4">Status</th>
+                    <th className="py-3 pr-4">Importance</th>
+                    <th className="py-3 pr-4 min-w-[210px]">Progress &amp; Gap</th>
+                    <th className="py-3 pr-4">Guidance</th>
                     <th className="py-3 text-right">Action</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100">
-                  {gaps.map((g) => {
+                  {gaps.map((g, idx) => {
                     const skMeta = skillIdByName[g.skill_name];
+                    const reqScore = Math.max(1, Number(g.required_score || 0));
+                    const curScore = Number(g.current_score || 0);
+                    const gapPts = Math.round(Number(g.gap_score || 0));
+                    const pct = Math.min(100, Math.round((curScore / reqScore) * 100));
+
+                    const badge =
+                      g.is_required && Number(g.importance) >= 0.9
+                        ? { label: "Must-Have", cls: "bg-rose-50 text-rose-700 border border-rose-200" }
+                        : g.is_required
+                        ? { label: "Required", cls: "bg-indigo-50 text-indigo-700 border border-indigo-200" }
+                        : { label: "Nice to Have", cls: "bg-slate-100 text-slate-600 border border-slate-200" };
+
                     return (
                       <tr key={g.skill_name} className="hover:bg-slate-50/70">
-                        <td className="py-3 pr-4 font-semibold text-slate-900">{g.skill_name}</td>
+                        <td className="py-3 pr-3 font-bold text-slate-400 text-xs">#{idx + 1}</td>
                         <td className="py-3 pr-4">
-                          <span
-                            className={`px-2 py-0.5 rounded text-xs font-semibold ${
-                              g.is_required ? "bg-indigo-50 text-indigo-700" : "bg-slate-100 text-slate-600"
-                            }`}
-                          >
-                            {g.is_required ? "Required" : "Preferred"} (w={g.importance})
-                          </span>
-                        </td>
-                        <td className="py-3 pr-4 font-medium">
-                          {g.current_score}
-                          {!g.is_verified && g.current_score > 0 && (
-                            <span className="ml-1 text-xs text-amber-600">(unverified)</span>
+                          <div className="font-semibold text-slate-900">{g.skill_name}</div>
+                          {!g.is_verified && curScore > 0 && (
+                            <span className="text-[11px] font-medium text-amber-600">Unverified self-rating</span>
                           )}
                         </td>
-                        <td className="py-3 pr-4">{g.required_score}</td>
-                        <td className="py-3 pr-4 font-bold text-rose-600">{g.gap_score}</td>
-                        <td className="py-3 pr-4 font-bold text-slate-900">{g.priority_score}</td>
+                        <td className="py-3 pr-4">
+                          <span className={`inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold whitespace-nowrap ${badge.cls}`}>
+                            {badge.label}
+                          </span>
+                        </td>
+                        <td className="py-3 pr-4">
+                          <div className="space-y-1.5 max-w-[240px]">
+                            <div className="h-2 w-full rounded-full bg-slate-100 overflow-hidden">
+                              <div
+                                className={`h-full rounded-full transition-all ${
+                                  gapPts === 0 ? "bg-emerald-500" : "bg-indigo-600"
+                                }`}
+                                style={{ width: `${pct}%` }}
+                              />
+                            </div>
+                            <div className="text-xs font-medium text-slate-700">
+                              <span className="font-bold text-slate-900">{Math.round(curScore)}</span> / {Math.round(reqScore)}
+                              {" · "}
+                              {gapPts === 0 ? (
+                                <span className="text-emerald-700 font-semibold">Target Met</span>
+                              ) : (
+                                <span className="text-rose-600 font-semibold">{gapPts} pts needed</span>
+                              )}
+                            </div>
+                          </div>
+                        </td>
                         <td className="py-3 pr-4 text-xs text-slate-600 max-w-xs">{g.recommendation}</td>
-                        <td className="py-3 text-right">
-                          {skMeta?.has_assessment && (
+                        <td className="py-3 text-right whitespace-nowrap">
+                          {skMeta?.has_assessment ? (
                             <button
                               type="button"
-                              onClick={() => onStartTestForSkill({ skillId: skMeta.skill_id, skillName: skMeta.skill_name })}
-                              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-semibold"
+                              onClick={() =>
+                                onStartTestForSkill({ skillId: skMeta.skill_id, skillName: skMeta.skill_name })
+                              }
+                              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-semibold transition"
                             >
                               <ClipboardCheck className="w-3.5 h-3.5" />
                               Assess
+                            </button>
+                          ) : (
+                            <button
+                              type="button"
+                              onClick={() => onNavigate("roadmap")}
+                              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition"
+                            >
+                              Start Learning
+                              <ArrowRight className="w-3.5 h-3.5" />
                             </button>
                           )}
                         </td>

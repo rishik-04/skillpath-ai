@@ -14,8 +14,9 @@ export function setToken(token) {
 
 async function request(path, options = {}) {
   const token = getToken();
+  const isFormData = typeof FormData !== "undefined" && options.body instanceof FormData;
   const headers = {
-    "Content-Type": "application/json",
+    ...(isFormData ? {} : { "Content-Type": "application/json" }),
     ...(options.headers || {}),
   };
   if (token) {
@@ -76,6 +77,13 @@ export const api = {
   updateProfile: (body) => request("/api/profile", { method: "PUT", body: JSON.stringify(body) }),
   getSkillsCatalog: () => request("/api/skills"),
   saveSkills: (skills) => request("/api/profile/skills", { method: "POST", body: JSON.stringify({ skills }) }),
+  parseResume: (file) => {
+    const fd = new FormData();
+    fd.append("file", file);
+    return request("/api/skills/parse-resume", { method: "POST", body: fd });
+  },
+  resetResumeSeededSkills: () => request("/api/skills/resume-seed", { method: "DELETE" }),
+  resetUnverifiedSkills: () => request("/api/skills/reset-unverified", { method: "DELETE" }),
 
   startAssessment: (skill_id, difficulty = "Mixed") =>
     request("/api/assessment/start", { method: "POST", body: JSON.stringify({ skill_id, difficulty }) }),

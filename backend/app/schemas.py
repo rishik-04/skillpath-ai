@@ -55,6 +55,7 @@ class SkillInputItem(BaseModel):
     skill_id: int
     self_rating: float = Field(..., ge=0, le=100)
     project_experience: str = ""
+    source: Optional[str] = Field(default=None, pattern="^(manual|resume|test)$")
 
 
 class UpdateSkillsRequest(BaseModel):

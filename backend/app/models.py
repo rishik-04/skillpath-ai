@@ -71,6 +71,7 @@ class UserSkill(Base):
     final_score = Column(Float, default=0.0, nullable=False)
     is_verified = Column(Boolean, default=False, nullable=False)
     project_experience = Column(Text, default="")
+    source = Column(String(30), default="manual", nullable=False)  # manual, resume, test
     updated_at = Column(DateTime(timezone=True), default=_utcnow, onupdate=_utcnow)
 
     user = relationship("User", back_populates="skills")

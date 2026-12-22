@@ -33,8 +33,8 @@ function wrapTextLines(text, maxCharsPerLine = 62) {
 }
 
 /** Estimate pill badge width from label text so uppercase/bold badges never clip. */
-function calcPillWidth(label, charWidth = 6.7, padX = 24) {
-  return Math.max(72, Math.ceil(label.length * charWidth + padX));
+function calcPillWidth(label, charWidth = 7.4, padX = 28) {
+  return Math.max(76, Math.ceil(label.length * charWidth + padX));
 }
 
 export default function VisualRoadmapFlowchart({ roadmap, svgRef, containerRef }) {
@@ -143,10 +143,10 @@ export default function VisualRoadmapFlowchart({ roadmap, svgRef, containerRef }
   });
 
   const startPillLabel = "STARTING POINT · VERIFIED SKILLS";
-  const startPillW = calcPillWidth(startPillLabel, 7.0, 26);
+  const startPillW = calcPillWidth(startPillLabel, 8.5, 32);
 
   const destPillLabel = "FINAL DESTINATION · TARGET ROLE";
-  const destPillW = calcPillWidth(destPillLabel, 7.2, 28);
+  const destPillW = calcPillWidth(destPillLabel, 8.8, 34);
 
   return (
     <div
@@ -223,12 +223,12 @@ export default function VisualRoadmapFlowchart({ roadmap, svgRef, containerRef }
           strokeWidth="2.5"
         />
         <rect x={centerX - startNodeW / 2 + 16} y={startY + 12} width={startPillW} height="22" rx="11" fill="#ecfdf5" />
-        <text x={centerX - startNodeW / 2 + 28} y={startY + 27} fill="#047857" fontSize="11" fontWeight="700">
+        <text x={centerX - startNodeW / 2 + 16 + startPillW / 2} y={startY + 27} textAnchor="middle" fill="#047857" fontSize="11" fontWeight="700">
           {startPillLabel}
         </text>
         {verifiedSkills.length > 0 ? (
           <>
-            <text x={centerX - startNodeW / 2 + 26 + startPillW} y={startY + 27} fill="#475569" fontSize="12">
+            <text x={centerX - startNodeW / 2 + 28 + startPillW} y={startY + 27} fill="#475569" fontSize="12">
               Verified baseline competencies ready for your journey:
             </text>
             {verifiedSkills.map((sk, i) => {
@@ -349,10 +349,10 @@ export default function VisualRoadmapFlowchart({ roadmap, svgRef, containerRef }
               : 100;
 
           const stagePillLabel = `Stage ${node.stage_order}`;
-          const stagePillW = calcPillWidth(stagePillLabel, 6.8, 22);
+          const stagePillW = calcPillWidth(stagePillLabel, 7.2, 24);
           const gapPillLabel = `Gap: ${node.gap_level}`;
-          const gapPillW = calcPillWidth(gapPillLabel, 6.4, 20);
-          const statusPillW = calcPillWidth(st.label, 6.4, 22);
+          const gapPillW = calcPillWidth(gapPillLabel, 7.0, 22);
+          const statusPillW = calcPillWidth(st.label, 7.0, 24);
 
           let lineY = node.y + 74;
           const progressBarY = node.y + node.h - 28;
@@ -371,7 +371,7 @@ export default function VisualRoadmapFlowchart({ roadmap, svgRef, containerRef }
               />
               {/* Stage Pill */}
               <rect x={node.x + 14} y={node.y + 12} width={stagePillW} height="22" rx="11" fill="#4f46e5" />
-              <text x={node.x + 25} y={node.y + 27} fill="#ffffff" fontSize="11" fontWeight="700">
+              <text x={node.x + 14 + stagePillW / 2} y={node.y + 27} textAnchor="middle" fill="#ffffff" fontSize="11" fontWeight="700">
                 {stagePillLabel}
               </text>
 
@@ -385,7 +385,7 @@ export default function VisualRoadmapFlowchart({ roadmap, svgRef, containerRef }
                 fill={gapBadge.bg}
                 stroke={gapBadge.border}
               />
-              <text x={node.x + 30 + stagePillW} y={node.y + 27} fill={gapBadge.text} fontSize="10.5" fontWeight="700">
+              <text x={node.x + 20 + stagePillW + gapPillW / 2} y={node.y + 27} textAnchor="middle" fill={gapBadge.text} fontSize="10.5" fontWeight="700">
                 {gapPillLabel}
               </text>
 
@@ -399,7 +399,7 @@ export default function VisualRoadmapFlowchart({ roadmap, svgRef, containerRef }
                 fill={st.bg}
                 stroke={st.border}
               />
-              <text x={node.x + node.w - 14 - statusPillW + 11} y={node.y + 27} fill={st.text} fontSize="10.5" fontWeight="700">
+              <text x={node.x + node.w - 14 - statusPillW / 2} y={node.y + 27} textAnchor="middle" fill={st.text} fontSize="10.5" fontWeight="700">
                 {st.label}
               </text>
 
@@ -453,7 +453,7 @@ export default function VisualRoadmapFlowchart({ roadmap, svgRef, containerRef }
         {/* Milestone Project Nodes (Dynamic Multi-Line Wrapping) */}
         {milestoneNodes.map((m) => {
           const mLabel = `MILESTONE PROJECT · STAGE ${m.stageOrder}`;
-          const mPillW = calcPillWidth(mLabel, 6.7, 22);
+          const mPillW = calcPillWidth(mLabel, 8.2, 28);
           return (
             <g key={`m-${m.stageOrder}`}>
               <rect
@@ -467,7 +467,7 @@ export default function VisualRoadmapFlowchart({ roadmap, svgRef, containerRef }
                 strokeWidth="1.8"
               />
               <rect x={m.x + 12} y={m.y + 10} width={mPillW} height="20" rx="10" fill="#fef3c7" />
-              <text x={m.x + 23} y={m.y + 24} fill="#b45309" fontSize="10.5" fontWeight="700">
+              <text x={m.x + 12 + mPillW / 2} y={m.y + 24} textAnchor="middle" fill="#b45309" fontSize="10.5" fontWeight="700">
                 {mLabel}
               </text>
               {m.lines.map((ln, idx) => (
@@ -498,7 +498,7 @@ export default function VisualRoadmapFlowchart({ roadmap, svgRef, containerRef }
           strokeWidth="3"
         />
         <rect x={destX + 20} y={destY + 14} width={destPillW} height="24" rx="12" fill="#10b981" />
-        <text x={destX + 34} y={destY + 30} fill="#064e3b" fontSize="11" fontWeight="800">
+        <text x={destX + 20 + destPillW / 2} y={destY + 30} textAnchor="middle" fill="#064e3b" fontSize="11" fontWeight="800">
           {destPillLabel}
         </text>
         <text x={destX + 20} y={destY + 64} fill="#ffffff" fontSize="22" fontWeight="800">

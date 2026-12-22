@@ -12,6 +12,7 @@ import {
   FileDown,
   GitBranch,
   List,
+  ListChecks,
 } from "lucide-react";
 import { api } from "../api";
 import VisualRoadmapFlowchart from "./VisualRoadmapFlowchart";
@@ -30,6 +31,15 @@ export default function RoadmapView({
   const [loading, setLoading] = useState(false);
   const [exporting, setExporting] = useState("");
   const [notice, setNotice] = useState("");
+  const checklistStorageKey = `skillpath_deliverables_${profile?.user_id || "guest"}`;
+  const [checkedDeliverables, setCheckedDeliverables] = useState(() => {
+    try {
+      const saved = localStorage.getItem(checklistStorageKey);
+      return saved ? JSON.parse(saved) : {};
+    } catch {
+      return {};
+    }
+  });
   const svgRef = useRef(null);
   const flowchartContainerRef = useRef(null);
 
@@ -128,6 +138,23 @@ export default function RoadmapView({
       setNotice(res.notice);
     } catch {
       setRoadmap(prevRoadmap);
+    }
+  };
+
+  const handleToggleDeliverable = (item, idx) => {
+    const key = `${item.skill_id}:${idx}`;
+    const willBeChecked = !checkedDeliverables[key];
+    setCheckedDeliverables((prev) => {
+      const next = { ...prev, [key]: willBeChecked };
+      try {
+        localStorage.setItem(checklistStorageKey, JSON.stringify(next));
+      } catch {
+        // ignore storage quota errors
+      }
+      return next;
+    });
+    if (willBeChecked && item.status === "not_started") {
+      handleResourceClick(item);
     }
   };
 
@@ -300,36 +327,128 @@ export default function RoadmapView({
                     </div>
 
                     <div className="flex flex-wrap items-center gap-2 shrink-0">
-                      {[
-                        { key: "not_started", label: "Not Started", icon: Circle },
-                        { key: "in_progress", label: "In Progress", icon: Clock },
-                        { key: "completed", label: "Completed", icon: CheckCircle2 },
-                      ].map((st) => {
-                        const Icon = st.icon;
-                        const active = item.status === st.key;
-                        return (
-                          <button
-                            key={st.key}
-                            type="button"
-                            onClick={() => handleStatusChange(item.item_id, st.key)}
-                            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border transition ${
-                              active
-                                ? "bg-emerald-600 text-white border-emerald-600"
-                                : "bg-white text-slate-600 border-slate-200 hover:border-slate-300"
-                            }`}
-                          >
-                            <Icon className="w-3.5 h-3.5" />
-                            {st.label}
-                          </button>
-                        );
-                      })}
+                      {(() => {
+                        const currentScore = Number(item.current_score ?? 0);
+                        const requiredScore = Number(item.required_score ?? 0);
+                        const hasAssessment = item.has_assessment !== false;
+                        const isMasteryMet =
+                          currentScore >= requiredScore && (!hasAssessment || Boolean(item.is_verified));
+                        const completedLocked = !isMasteryMet && item.status !== "completed";
+                        const completedTooltip = hasAssessment
+                          ? `Finish the project checklist and pass the verification assessment (target ${requiredScore}/100) to mark this stage Completed.`
+                          : `Finish the project checklist and reach the target proficiency (${requiredScore}/100) in Step 1 to mark this stage Completed.`;
+
+                        return [
+                          { key: "not_started", label: "Not Started", icon: Circle },
+                          { key: "in_progress", label: "In Progress", icon: Clock },
+                          {
+                            key: "completed",
+                            label:
+                              item.status === "completed" && !isMasteryMet
+                                ? "Completed (Unverified)"
+                                : "Completed",
+                            icon: completedLocked ? Lock : CheckCircle2,
+                            disabled: completedLocked,
+                            tooltip: completedLocked ? completedTooltip : "",
+                          },
+                        ].map((st) => {
+                          const Icon = st.icon;
+                          const active = item.status === st.key;
+                          const btn = (
+                            <button
+                              key={st.key}
+                              type="button"
+                              disabled={Boolean(st.disabled)}
+                              title={st.tooltip || undefined}
+                              onClick={() => !st.disabled && handleStatusChange(item.item_id, st.key)}
+                              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border transition ${
+                                st.disabled
+                                  ? "bg-slate-50 text-slate-400 border-slate-200 cursor-not-allowed"
+                                  : active
+                                  ? st.key === "completed"
+                                    ? "bg-emerald-600 text-white border-emerald-600"
+                                    : "bg-indigo-600 text-white border-indigo-600"
+                                  : "bg-white text-slate-600 border-slate-200 hover:border-slate-300"
+                              }`}
+                            >
+                              <Icon className="w-3.5 h-3.5" />
+                              {st.label}
+                            </button>
+                          );
+
+                          if (!st.disabled || !st.tooltip) {
+                            return btn;
+                          }
+
+                          return (
+                            <div key={st.key} className="relative group inline-block">
+                              {btn}
+                              <div className="pointer-events-none opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity absolute right-0 bottom-full mb-2 w-64 p-2.5 rounded-lg bg-slate-900 text-white text-[11px] leading-snug shadow-lg z-30">
+                                {st.tooltip}
+                              </div>
+                            </div>
+                          );
+                        });
+                      })()}
                     </div>
                   </div>
 
-                  <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-sm leading-relaxed break-words">
-                    <span className="font-semibold text-slate-900">Milestone Project: </span>
-                    <span className="text-slate-700">{item.milestone_project}</span>
-                  </div>
+                  {(() => {
+                    const deliverables =
+                      item.deliverables && item.deliverables.length > 0
+                        ? item.deliverables
+                        : [
+                            `Apply ${item.skill_name} in a focused local project`,
+                            "Test core functionality with realistic inputs",
+                            "Write a brief summary of outcomes and key learnings",
+                          ];
+                    const doneCount = deliverables.filter(
+                      (_, idx) => Boolean(checkedDeliverables[`${item.skill_id}:${idx}`])
+                    ).length;
+
+                    return (
+                      <div className="p-4 rounded-xl bg-indigo-50/40 border border-indigo-200/80 text-sm space-y-3">
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <div className="font-bold text-slate-900 flex items-center gap-1.5">
+                            <ListChecks className="w-4 h-4 text-indigo-600" />
+                            Hands-On Milestone Project
+                          </div>
+                          <span className="px-2.5 py-0.5 rounded-full bg-white border border-indigo-200 text-[11px] font-semibold text-indigo-700">
+                            {doneCount}/{deliverables.length} deliverables
+                          </span>
+                        </div>
+                        <p className="text-slate-700 leading-relaxed break-words">
+                          {item.milestone_project}
+                        </p>
+                        <div className="pt-2 border-t border-indigo-200/60 space-y-1.5">
+                          <div className="text-[11px] font-bold uppercase tracking-wide text-slate-500">
+                            Key Deliverables (Build Locally)
+                          </div>
+                          <div className="space-y-1.5">
+                            {deliverables.map((deliv, dIdx) => {
+                              const checked = Boolean(checkedDeliverables[`${item.skill_id}:${dIdx}`]);
+                              return (
+                                <label
+                                  key={dIdx}
+                                  className="flex items-start gap-2.5 text-xs text-slate-700 cursor-pointer select-none hover:text-slate-900"
+                                >
+                                  <input
+                                    type="checkbox"
+                                    checked={checked}
+                                    onChange={() => handleToggleDeliverable(item, dIdx)}
+                                    className="mt-0.5 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500"
+                                  />
+                                  <span className={checked ? "line-through text-slate-400" : ""}>
+                                    {deliv}
+                                  </span>
+                                </label>
+                              );
+                            })}
+                          </div>
+                        </div>
+                      </div>
+                    );
+                  })()}
 
                   {item.resources && item.resources.length > 0 && (
                     <div>

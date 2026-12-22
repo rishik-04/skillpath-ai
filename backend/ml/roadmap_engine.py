@@ -20,6 +20,86 @@ from typing import Dict, List, Optional
 from ml.gap_engine import SkillGapItem
 
 
+SKILL_DELIVERABLES: Dict[str, List[str]] = {
+    "Python": [
+        "Set up modular Python functions/classes with input validation",
+        "Parse and aggregate sample CSV/JSON datasets cleanly",
+        "Add unit checks and document usage in a local README",
+    ],
+    "SQL": [
+        "Design normalized relational tables with primary and foreign keys",
+        "Write multi-table JOINs, CTEs, and window-function queries",
+        "Verify query outputs on realistic edge-case records",
+    ],
+    "Statistics": [
+        "Compute summary metrics, distributions, and confidence intervals",
+        "Run hypothesis / A-B tests and interpret p-values accurately",
+        "Write a concise findings summary with actionable takeaways",
+    ],
+    "Power BI": [
+        "Clean and join source tables into a star-schema data model",
+        "Build 3 core interactive visuals with slicers and drill-down filters",
+        "Write a brief 3-metric executive KPI summary",
+    ],
+    "Tableau": [
+        "Connect and blend datasets with calculated fields and parameters",
+        "Design 3 interactive charts with dynamic filter actions",
+        "Assemble an executive story view with clear annotations",
+    ],
+    "Data Visualization": [
+        "Select appropriate chart encodings without visual clutter",
+        "Highlight key trends, outliers, and comparisons cleanly",
+        "Export a cohesive 3-panel visual report with captions",
+    ],
+    "Machine Learning": [
+        "Split train/validation sets cleanly with leak-free preprocessing",
+        "Train baseline vs. tuned models and compare evaluation metrics",
+        "Analyze feature importances and error cases in a summary",
+    ],
+    "Deep Learning": [
+        "Build and train a PyTorch/Keras neural pipeline with validation tracking",
+        "Apply regularization, learning-rate tuning, and loss curves",
+        "Evaluate test performance and document architecture choices",
+    ],
+    "Docker": [
+        "Write a multi-stage Dockerfile with minimal runtime layers",
+        "Configure environment variables and compose services locally",
+        "Verify clean container startup and health check response",
+    ],
+}
+
+
+def get_milestone_deliverables(skill_name: str, category: str = "") -> List[str]:
+    """Return 3 concise, actionable local deliverables for a roadmap stage."""
+    if skill_name in SKILL_DELIVERABLES:
+        return list(SKILL_DELIVERABLES[skill_name])
+
+    cat = (category or "").lower()
+    if any(k in cat for k in ("visual", "bi", "analytics", "business")):
+        return [
+            f"Clean and structure a realistic dataset for {skill_name}",
+            f"Build 3 core metrics or visual views applying {skill_name}",
+            "Write a brief executive insights summary from your findings",
+        ]
+    if any(k in cat for k in ("machine learning", "ai", "data science", "math", "stat")):
+        return [
+            f"Prepare a reproducible notebook or script applying {skill_name}",
+            "Benchmark results using clear quantitative validation metrics",
+            "Document key assumptions, edge cases, and lessons learned",
+        ]
+    if any(k in cat for k in ("cloud", "devops", "engineering", "database", "data")):
+        return [
+            f"Implement a working local prototype using {skill_name}",
+            "Validate reliability with sample inputs and error handling",
+            "Document setup steps and architecture notes locally",
+        ]
+    return [
+        f"Build a focused local mini-project applying {skill_name}",
+        "Test core functionality across representative edge cases",
+        "Summarize key design choices and outcomes in brief notes",
+    ]
+
+
 def generate_learning_roadmap(
     target_job_title: str,
     gaps: List[SkillGapItem],
@@ -126,6 +206,7 @@ def generate_learning_roadmap(
                     "milestone_project",
                     f"Build a focused portfolio mini-project demonstrating {skill_name} best practices.",
                 ),
+                "deliverables": get_milestone_deliverables(skill_name, gap.category),
                 "resources": res_entry.get("resources", []),
                 "reassessment_required": True,
             }

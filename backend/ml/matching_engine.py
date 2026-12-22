@@ -155,6 +155,13 @@ class CareerMatchingEngine:
 
     def _semantic_pair_map(self, user_skill_map: Dict[str, dict]) -> Dict[str, float]:
         """Semantic similarity between user profile text and each job profile."""
+        has_active = any(
+            float(entry.get("final_score", entry.get("self_rating", 0))) > 0
+            for entry in user_skill_map.values()
+        )
+        if not has_active:
+            return {job["title"]: 0.0 for job in self.job_profiles}
+
         user_text = self._user_to_text(user_skill_map)
         if self.st_model is not None:
             u_emb = self.st_model.encode([user_text], normalize_embeddings=True)
@@ -257,16 +264,22 @@ class CareerMatchingEngine:
         required_coverage = (required_attainment / required_weight) if required_weight > 0 else 0.0
         verified_confidence = (verified_weight / total_weight) if total_weight > 0 else 0.0
 
-        # Hybrid score out of 100
-        hybrid_01 = (
-            0.55 * attainment_score
-            + 0.25 * vec_cosine
-            + 0.10 * semantic_sim
-            + 0.10 * verified_confidence
-        )
-        # Penalize softly if core required skill coverage is very low
-        if required_coverage < 0.4:
-            hybrid_01 *= (0.75 + 0.625 * required_coverage)
+        # Zero-skill guard: prevent semantic/metadata text similarity from leaking a non-zero
+        # compatibility score when the user has 0 skill attainment and 0 required coverage.
+        if attainment_score == 0.0 and required_coverage == 0.0:
+            semantic_sim = 0.0
+            hybrid_01 = 0.0
+        else:
+            # Hybrid score out of 100
+            hybrid_01 = (
+                0.55 * attainment_score
+                + 0.25 * vec_cosine
+                + 0.10 * semantic_sim
+                + 0.10 * verified_confidence
+            )
+            # Penalize softly if core required skill coverage is very low
+            if required_coverage < 0.4:
+                hybrid_01 *= (0.75 + 0.625 * required_coverage)
 
         match_score = round(min(100.0, max(0.0, hybrid_01 * 100.0)), 2)
         req_cov_pct = round(required_coverage * 100.0, 1)

@@ -21,7 +21,13 @@ import {
 } from "recharts";
 import { api } from "../api";
 
-export default function MLLabView({ profile, jobs, skillsCatalog = [], onProfileUpdated }) {
+export default function MLLabView({
+  profile,
+  jobs,
+  skillsCatalog = [],
+  onProfileUpdated,
+  onSkillAddedFromMatcher,
+}) {
   const [evalData, setEvalData] = useState(null);
   const [eligibleData, setEligibleData] = useState(null);
   const [sampleJDs, setSampleJDs] = useState([]);
@@ -35,6 +41,7 @@ export default function MLLabView({ profile, jobs, skillsCatalog = [], onProfile
   const [loadingEval, setLoadingEval] = useState(false);
   const [extracting, setExtracting] = useState(false);
   const [addingSkill, setAddingSkill] = useState("");
+  const [addedSkillIds, setAddedSkillIds] = useState([]);
   const [skillNotice, setSkillNotice] = useState("");
 
   useEffect(() => {
@@ -97,6 +104,7 @@ export default function MLLabView({ profile, jobs, skillsCatalog = [], onProfile
     const map = {};
     for (const s of profile?.skills || []) {
       map[s.skill_name] = s;
+      map[s.skill_name.toLowerCase()] = s;
     }
     return map;
   }, [profile?.skills]);
@@ -105,17 +113,24 @@ export default function MLLabView({ profile, jobs, skillsCatalog = [], onProfile
     const map = {};
     for (const s of skillsCatalog) {
       map[s.skill_name] = s;
+      map[s.skill_name.toLowerCase()] = s;
     }
     return map;
   }, [skillsCatalog]);
 
   const handleAddSkillToProfile = async (skillName) => {
-    const meta = skillMetaByName[skillName];
-    if (!meta) return;
+    const meta = skillMetaByName[skillName] || skillMetaByName[skillName?.toLowerCase()];
+    if (!meta) {
+      setSkillNotice(`Could not locate ${skillName} in skill catalog.`);
+      return;
+    }
+    if (addedSkillIds.includes(meta.skill_id)) return;
+
     setAddingSkill(skillName);
+    setAddedSkillIds((prev) => (prev.includes(meta.skill_id) ? prev : [...prev, meta.skill_id]));
     setSkillNotice("");
     try {
-      const existing = profileSkillMap[skillName];
+      const existing = profileSkillMap[skillName] || profileSkillMap[skillName?.toLowerCase()];
       const rating = existing && existing.self_rating > 0 ? existing.self_rating : 25;
       const updated = await api.saveSkills([
         {
@@ -127,7 +142,19 @@ export default function MLLabView({ profile, jobs, skillsCatalog = [], onProfile
       if (onProfileUpdated) {
         onProfileUpdated(updated);
       }
+      if (onSkillAddedFromMatcher) {
+        onSkillAddedFromMatcher();
+      }
+      api
+        .getEligibleCareers()
+        .then((elig) => {
+          if (elig) setEligibleData(elig);
+        })
+        .catch(() => {});
       setSkillNotice(`Added ${skillName} to My Skills (Beginner 25/100). Verify it anytime in Step 2.`);
+    } catch (err) {
+      setAddedSkillIds((prev) => prev.filter((id) => id !== meta.skill_id));
+      setSkillNotice(err?.message || `Failed to add ${skillName} to My Skills.`);
     } finally {
       setAddingSkill("");
     }
@@ -141,23 +168,38 @@ export default function MLLabView({ profile, jobs, skillsCatalog = [], onProfile
     const bonus = [];
 
     for (const s of extracted.required_skills || []) {
-      const userSk = profileSkillMap[s.skill_name];
-      const score = userSk ? Math.round(userSk.final_score) : 0;
-      if (score >= 40) {
-        matched.push({ ...s, score, isVerified: Boolean(userSk?.is_verified) });
+      const meta = skillMetaByName[s.skill_name] || skillMetaByName[s.skill_name?.toLowerCase()];
+      const skillId = meta?.skill_id ?? s.skill_id ?? null;
+      const userSk = profileSkillMap[s.skill_name] || profileSkillMap[s.skill_name?.toLowerCase()];
+      const isAddedInSession = skillId != null && addedSkillIds.includes(skillId);
+      const score = userSk ? Math.round(userSk.final_score) : isAddedInSession ? 25 : 0;
+      if (score >= 40 || isAddedInSession) {
+        matched.push({
+          ...s,
+          skill_id: skillId,
+          score,
+          isVerified: Boolean(userSk?.is_verified),
+          isAddedInSession,
+        });
       } else {
-        missingRequired.push({ ...s, score, inProfile: Boolean(userSk && userSk.self_rating > 0) });
+        missingRequired.push({
+          ...s,
+          skill_id: skillId,
+          score,
+          inProfile: Boolean(userSk && userSk.self_rating > 0),
+          isAddedInSession,
+        });
       }
     }
 
     for (const s of extracted.preferred_skills || []) {
-      const userSk = profileSkillMap[s.skill_name];
+      const userSk = profileSkillMap[s.skill_name] || profileSkillMap[s.skill_name?.toLowerCase()];
       const score = userSk ? Math.round(userSk.final_score) : 0;
       bonus.push({ ...s, score });
     }
 
     return { matched, missingRequired, bonus };
-  }, [extracted, profileSkillMap]);
+  }, [extracted, profileSkillMap, skillMetaByName, addedSkillIds]);
 
   const chartData = (evalData?.career_matching_comparison || []).map((row) => ({
     model: row.model.replace("Model ", ""),
@@ -451,8 +493,17 @@ export default function MLLabView({ profile, jobs, skillsCatalog = [], onProfile
                       key={s.skill_name}
                       className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white border border-emerald-200 text-xs font-semibold text-emerald-900"
                     >
-                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
-                      {s.skill_name} · {s.score}/100
+                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                      <span>{s.skill_name} · {s.score}/100</span>
+                      {s.isAddedInSession && (
+                        <button
+                          type="button"
+                          disabled
+                          className="ml-1 inline-flex items-center px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800 border border-emerald-200 text-[11px] font-semibold cursor-default"
+                        >
+                          ✓ Added (Beginner)
+                        </button>
+                      )}
                     </span>
                   ))}
                 </div>

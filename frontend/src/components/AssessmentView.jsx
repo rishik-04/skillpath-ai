@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import {
   Play,
   CheckCircle2,
@@ -35,6 +35,8 @@ const TYPE_LABELS = {
 };
 
 export default function AssessmentView({
+  profile = null,
+  jobs = [],
   skillsCatalog,
   preselectedSkill,
   onClearPreselection,
@@ -153,6 +155,61 @@ export default function AssessmentView({
   };
 
   const selectedMeta = testableSkills.find((s) => Number(s.skill_id) === Number(selectedSkillId));
+
+  const activeTargetJob = useMemo(() => {
+    if (!jobs?.length) return null;
+    return jobs.find((j) => Number(j.job_id) === Number(profile?.target_job_id)) || jobs[0];
+  }, [jobs, profile?.target_job_id]);
+
+  const recommendedNextTests = useMemo(() => {
+    if (!testableSkills.length) return [];
+    const testableById = new Map(testableSkills.map((s) => [Number(s.skill_id), s]));
+    const verifiedIds = new Set(
+      (profile?.skills || []).filter((s) => s.is_verified).map((s) => Number(s.skill_id))
+    );
+
+    const picked = [];
+    const seenIds = new Set();
+
+    if (activeTargetJob?.skills?.length) {
+      const rankedTargetSkills = [...activeTargetJob.skills]
+        .filter((js) => testableById.has(Number(js.skill_id)) && !verifiedIds.has(Number(js.skill_id)))
+        .sort((a, b) => {
+          if (Boolean(a.is_required) !== Boolean(b.is_required)) {
+            return a.is_required ? -1 : 1;
+          }
+          if ((b.importance || 0) !== (a.importance || 0)) {
+            return (b.importance || 0) - (a.importance || 0);
+          }
+          return (b.required_level || 0) - (a.required_level || 0);
+        });
+
+      for (const js of rankedTargetSkills) {
+        const meta = testableById.get(Number(js.skill_id));
+        if (meta && !seenIds.has(meta.skill_id)) {
+          picked.push({
+            ...meta,
+            required_level: js.required_level,
+            is_required: js.is_required,
+          });
+          seenIds.add(meta.skill_id);
+          if (picked.length === 3) break;
+        }
+      }
+    }
+
+    if (picked.length < 3) {
+      for (const sk of testableSkills) {
+        if (!verifiedIds.has(Number(sk.skill_id)) && !seenIds.has(sk.skill_id)) {
+          picked.push(sk);
+          seenIds.add(sk.skill_id);
+          if (picked.length === 3) break;
+        }
+      }
+    }
+
+    return picked;
+  }, [testableSkills, activeTargetJob, profile?.skills]);
 
   return (
     <div className="space-y-6">
@@ -544,7 +601,46 @@ export default function AssessmentView({
           All Saved Assessment Attempts
         </h3>
         {history.length === 0 ? (
-          <p className="text-sm text-slate-500">No assessments taken yet. Pick a skill above to verify your proficiency.</p>
+          <div className="space-y-3">
+            {recommendedNextTests.length > 0 && (
+              <div className="p-3.5 rounded-xl bg-indigo-50/70 border border-indigo-200 flex flex-wrap items-center justify-between gap-3">
+                <div className="text-xs font-semibold text-indigo-900">
+                  Recommended Next Tests{activeTargetJob ? ` for ${activeTargetJob.title}` : ""}:
+                </div>
+                <div className="flex flex-wrap items-center gap-2">
+                  {recommendedNextTests.map((sk) => {
+                    const isSelected = Number(selectedSkillId) === Number(sk.skill_id);
+                    return (
+                      <button
+                        key={sk.skill_id}
+                        type="button"
+                        onClick={() => {
+                          setSelectedSkillId(String(sk.skill_id));
+                          setUnbankedNotice("");
+                          if (onClearPreselection) onClearPreselection();
+                        }}
+                        className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold border transition ${
+                          isSelected
+                            ? "bg-indigo-600 text-white border-indigo-600 shadow-sm"
+                            : "bg-white text-indigo-700 border-indigo-200 hover:bg-indigo-100"
+                        }`}
+                      >
+                        <span>{sk.skill_name}</span>
+                        {sk.required_level ? (
+                          <span className={`text-[10px] ${isSelected ? "text-indigo-100" : "text-slate-500"}`}>
+                            · Target {Math.round(sk.required_level)}
+                          </span>
+                        ) : null}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
+            <p className="text-sm text-slate-500">
+              No assessments taken yet. Click a recommended skill pill above or pick a skill at the top to verify your proficiency.
+            </p>
+          </div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-sm">

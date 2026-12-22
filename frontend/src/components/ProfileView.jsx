@@ -1,6 +1,7 @@
 import React, { useState } from "react";
-import { Save, CheckCircle2, ArrowRight, UserCheck } from "lucide-react";
+import { Save, CheckCircle2, ArrowRight, UserCheck, FileUp } from "lucide-react";
 import { api } from "../api";
+import ResumeUploadModal from "./ResumeUploadModal";
 
 export default function ProfileView({ profile, jobs, onProfileUpdated, onNavigate }) {
   const [form, setForm] = useState({
@@ -15,6 +16,7 @@ export default function ProfileView({ profile, jobs, onProfileUpdated, onNavigat
   const [saving, setSaving] = useState(false);
   const [justSaved, setJustSaved] = useState(false);
   const [savedMsg, setSavedMsg] = useState("");
+  const [resumeModalOpen, setResumeModalOpen] = useState(false);
 
   const handleSave = async (e) => {
     e.preventDefault();
@@ -53,7 +55,15 @@ export default function ProfileView({ profile, jobs, onProfileUpdated, onNavigat
               Note: Demographic details are never used in ML career ranking—only verified skills and job requirements drive recommendations.
             </p>
           </div>
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center gap-2.5">
+            <button
+              type="button"
+              onClick={() => setResumeModalOpen(true)}
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-indigo-200 bg-white hover:bg-indigo-50 text-indigo-700 text-xs font-semibold transition"
+            >
+              <FileUp className="w-3.5 h-3.5" />
+              Upload Resume (PDF/DOCX)
+            </button>
             <div className="px-3.5 py-2 rounded-xl bg-indigo-50 text-indigo-700 text-xs font-semibold">
               Profile Version v{profile.profile_version}
             </div>
@@ -194,6 +204,15 @@ export default function ProfileView({ profile, jobs, onProfileUpdated, onNavigat
           ))}
         </div>
       </div>
+
+      <ResumeUploadModal
+        isOpen={resumeModalOpen}
+        onClose={() => setResumeModalOpen(false)}
+        onProfileUpdated={onProfileUpdated}
+        onSeeded={(count, updated) => {
+          setSavedMsg(`Seeded ${count} skill${count === 1 ? "" : "s"} from resume (Profile v${updated.profile_version}).`);
+        }}
+      />
     </div>
   );
 }

@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
+import io
 import sys
+import zipfile
 from pathlib import Path
 
 BACKEND_DIR = Path(__file__).resolve().parent.parent
@@ -21,7 +23,8 @@ from app.services.ml_registry import (
 )
 from ml.evaluation import run_model_comparison_experiment
 from ml.gap_engine import analyze_skill_gaps, compute_final_proficiency
-from ml.roadmap_engine import generate_learning_roadmap
+from ml.resume_parser import extract_text_from_resume, parse_resume_skills
+from ml.roadmap_engine import generate_learning_roadmap, get_milestone_deliverables
 
 
 def test_combined_proficiency_formula():
@@ -140,3 +143,75 @@ def test_expanded_question_bank_counts_and_diversity():
     assert counts["Pandas"] == 60
     assert counts["Data Visualization"] == 60
     assert {"mcq", "output_prediction", "find_error", "code", "scenario", "conceptual"}.issubset(types_seen)
+
+
+def _build_minimal_docx(paragraphs: list[str]) -> bytes:
+    body_xml = "".join(f"<w:p><w:r><w:t>{p}</w:t></w:r></w:p>" for p in paragraphs)
+    doc_xml = (
+        '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+        '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">'
+        f"<w:body>{body_xml}</w:body></w:document>"
+    )
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w") as zf:
+        zf.writestr("word/document.xml", doc_xml)
+    return buf.getvalue()
+
+
+def test_resume_parser_identifies_projects_and_protects_verified_skills():
+    docx_bytes = _build_minimal_docx(
+        [
+            "Technical Skills",
+            "Python, SQL, Docker",
+            "Projects",
+            "Built an ML API using FastAPI, Python, and Docker containers.",
+            "Internships",
+            "Data Engineering Intern working with SQL and ETL pipelines.",
+        ]
+    )
+    raw = extract_text_from_resume("sample_resume.docx", docx_bytes)
+    assert "FastAPI" in raw
+
+    extractor = get_jd_extractor()
+    skills_by_name = {s["skill_name"]: s["skill_id"] if "skill_id" in s else idx + 1 for idx, s in enumerate(get_skills_catalog())}
+    existing = {
+        skills_by_name["Python"]: {
+            "self_rating": 75.0,
+            "verified_score": 85.0,
+            "is_verified": True,
+            "project_experience": "Verified quiz skill",
+        }
+    }
+    parsed = parse_resume_skills(
+        raw_text=raw,
+        extractor=extractor,
+        existing_user_skills=existing,
+        skill_id_by_name=skills_by_name,
+    )
+    by_name = {s["skill_name"]: s for s in parsed["suggestions"]}
+
+    assert by_name["Python"]["preserve_verified"] is True
+    assert by_name["Docker"]["suggested_rating"] == 75.0
+    assert "projects" in by_name["Docker"]["sections"]
+    assert by_name["SQL"]["suggested_rating"] == 75.0
+    assert parsed["project_internship_count"] >= 2
+
+
+def test_milestone_deliverables_checklist_present():
+    deliverables = get_milestone_deliverables("Python", "Programming")
+    assert len(deliverables) == 3
+    assert all(isinstance(d, str) and len(d) > 10 for d in deliverables)
+
+    fallback = get_milestone_deliverables("Custom Skill", "Cloud & DevOps")
+    assert len(fallback) == 3
+
+
+def test_zero_skills_returns_zero_compatibility():
+    engine = get_matching_engine()
+    empty_ranked = engine.rank_hybrid({})
+    assert all(r.match_score == 0.0 for r in empty_ranked)
+
+    zero_rated = engine.rank_hybrid(
+        {"Python": {"self_rating": 0.0, "verified_score": None, "final_score": 0.0, "is_verified": False}}
+    )
+    assert all(r.match_score == 0.0 for r in zero_rated)

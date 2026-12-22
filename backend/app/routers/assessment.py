@@ -322,6 +322,7 @@ def submit_assessment(
             final_score=final_score,
             is_verified=True,
             project_experience="",
+            source="test",
         )
         db.add(user_skill)
     else:
@@ -330,6 +331,7 @@ def submit_assessment(
         user_skill.is_verified = True
         final_score = compute_final_proficiency(self_rating, test_score)
         user_skill.final_score = final_score
+        user_skill.source = "test"
 
     current_user.profile_version += 1
     db.commit()

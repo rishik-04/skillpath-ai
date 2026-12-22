@@ -11,7 +11,7 @@ from sqlalchemy import inspect, text
 from app.config import CORS_ORIGINS
 from app.database import Base, SessionLocal, engine
 from app.models import AssessmentResult
-from app.routers import assessment, auth, career, ml_lab, profile, roadmap
+from app.routers import assessment, auth, career, ml_lab, profile, resume, roadmap
 from app.seed import seed_database
 
 
@@ -24,6 +24,9 @@ def _ensure_schema_columns() -> None:
             ("verification_code", "VARCHAR(16)"),
             ("reset_token", "VARCHAR(16)"),
             ("reset_token_expires", "TIMESTAMP"),
+        ],
+        "user_skills": [
+            ("source", "VARCHAR(30) NOT NULL DEFAULT 'manual'"),
         ],
         "assessments": [
             ("questions_per_attempt", "INTEGER NOT NULL DEFAULT 15"),
@@ -97,6 +100,7 @@ app.add_middleware(
 
 app.include_router(auth.router)
 app.include_router(profile.router)
+app.include_router(resume.router)
 app.include_router(assessment.router)
 app.include_router(career.router)
 app.include_router(roadmap.router)
